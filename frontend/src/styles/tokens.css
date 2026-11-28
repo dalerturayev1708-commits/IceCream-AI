@@ -1,0 +1,64 @@
+:root {
+  /* Brand */
+  --cream: #f4ead5;
+  --cream-2: #ecdfc3;
+  --cream-3: #e2d2b0;
+  --paper: #fbf6ea;
+  --forest: #1e3b2f;
+  --forest-2: #274a3b;
+  --forest-3: #345f4c;
+  --forest-ink: #13271e;
+  --pink: #ff3ea5;
+  --pink-deep: #d92a8a;
+  --pink-soft: #ffd3ea;
+  --pink-wash: rgba(255, 62, 165, 0.1);
+
+  /* Text inks */
+  --ink: #1e3b2f;
+  --ink-2: rgba(30, 59, 47, 0.74);
+  --ink-3: rgba(30, 59, 47, 0.56);
+  --ink-on-dark: #f4ead5;
+  --ink-on-dark-2: rgba(244, 234, 213, 0.72);
+  --ink-on-dark-3: rgba(244, 234, 213, 0.5);
+
+  /* Lines & surfaces */
+  --line: rgba(30, 59, 47, 0.12);
+  --line-strong: rgba(30, 59, 47, 0.22);
+  --line-dark: rgba(244, 234, 213, 0.14);
+  --grid: rgba(30, 59, 47, 0.09);
+
+  /* Model identity (validated categorical palette, light surface) */
+  --m-linear: #c98216;
+  --m-tree: #227a52;
+  --m-forest: #e0308f;
+  --m-knn: #4169d4;
+
+  /* Status */
+  --good: #227a52;
+  --warn: #b86e00;
+  --bad: #c2304a;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Shape */
+  --r-xl: 36px;
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 14px;
+  --r-xs: 10px;
+
+  --shadow-sm: 0 1px 2px rgba(19, 39, 30, 0.06), 0 6px 18px -10px rgba(19, 39, 30, 0.22);
+  --shadow-md: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 4px rgba(19, 39, 30, 0.04), 0 24px 48px -28px rgba(19, 39, 30, 0.38);
+  --shadow-lg: 0 2px 6px rgba(19, 39, 30, 0.06), 0 40px 80px -36px rgba(19, 39, 30, 0.5);
+  --shadow-pink: 0 18px 40px -16px rgba(255, 62, 165, 0.55);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --page-pad: clamp(18px, 4vw, 56px);
+  --max-w: 1320px;
+  --nav-h: 76px;
+}
