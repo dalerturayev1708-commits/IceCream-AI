@@ -4,12 +4,13 @@ from __future__ import annotations
 import json
 import math
 import threading
+from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 
-from config import MODEL_KEYS, MODEL_NAMES, MODELS_DIR, NO_EVENT_LABEL
+from config import BUNDLED_MODELS_DIR, IS_SERVERLESS, MODEL_KEYS, MODEL_NAMES, MODELS_DIR, NO_EVENT_LABEL, TMP_ROOT
 
 
 def _f(v: float) -> str:
@@ -35,8 +36,15 @@ def _num(v):
 class ModelRegistry:
     """Thread-safe holder of the trained pipelines and their metadata."""
 
-    def __init__(self, models_dir=MODELS_DIR):
-        self.models_dir = models_dir
+    REQUIRED = [f"{k}.joblib" for k in MODEL_KEYS] + ["metadata.json", "dataset_info.json", "training_reference.joblib"]
+
+    def __init__(self, search_dirs=None):
+        # Searched in order: the writable runtime dir (freshest, e.g. after
+        # /api/retrain), the /tmp fallback, then pre-trained artifacts bundled
+        # with the code (read-only on serverless, never written to there).
+        dirs = search_dirs or [MODELS_DIR, TMP_ROOT / "models", BUNDLED_MODELS_DIR]
+        self.search_dirs = list(dict.fromkeys(Path(d) for d in dirs))
+        self.models_dir: Path | None = None
         self._lock = threading.RLock()
         self.models: dict = {}
         self.metadata: dict | None = None
@@ -45,17 +53,25 @@ class ModelRegistry:
         self.role_map: dict[str, str] = {}
 
     # ── loading ─────────────────────────────────────────────────────────────
+    def find_artifacts(self) -> Path | None:
+        """First directory that holds a complete set of trained artifacts."""
+        for d in self.search_dirs:
+            if all((d / n).exists() for n in self.REQUIRED):
+                return d
+        return None
+
     def artifacts_exist(self) -> bool:
-        needed = [f"{k}.joblib" for k in MODEL_KEYS] + ["metadata.json", "dataset_info.json", "training_reference.joblib"]
-        return all((self.models_dir / n).exists() for n in needed)
+        return self.find_artifacts() is not None
 
     def load(self) -> None:
-        if not self.artifacts_exist():
-            raise ModelsNotReadyError("Trained models not found. Run `python train.py` or POST /api/retrain.")
-        models = {k: joblib.load(self.models_dir / f"{k}.joblib") for k in MODEL_KEYS}
-        metadata = json.loads((self.models_dir / "metadata.json").read_text(encoding="utf-8"))
-        dataset_info = json.loads((self.models_dir / "dataset_info.json").read_text(encoding="utf-8"))
-        reference = joblib.load(self.models_dir / "training_reference.joblib")
+        src = self.find_artifacts()
+        if src is None:
+            raise ModelsNotReadyError("Trained models not found in " + ", ".join(map(str, self.search_dirs))
+                                      + ". Run `python train.py` or POST /api/retrain.")
+        models = {k: joblib.load(src / f"{k}.joblib") for k in MODEL_KEYS}
+        metadata = json.loads((src / "metadata.json").read_text(encoding="utf-8"))
+        dataset_info = json.loads((src / "dataset_info.json").read_text(encoding="utf-8"))
+        reference = joblib.load(src / "training_reference.joblib")
         role_map = {f["role"]: f["name"] for f in dataset_info["feature_schema"] if f.get("role")}
         missing = [f for f in metadata["features"] if f not in role_map.values()]
         if missing:
@@ -63,6 +79,18 @@ class ModelRegistry:
         with self._lock:
             self.models, self.metadata, self.dataset_info = models, metadata, dataset_info
             self.reference, self.role_map = reference, role_map
+            self.models_dir = src
+
+    @property
+    def storage_info(self) -> dict:
+        d = self.models_dir
+        ephemeral = d is not None and (str(d).startswith(str(TMP_ROOT)) or (IS_SERVERLESS and d != BUNDLED_MODELS_DIR))
+        return {
+            "models_dir": str(d) if d else None,
+            "source": None if d is None else ("bundled" if d == BUNDLED_MODELS_DIR else "runtime"),
+            "ephemeral": bool(ephemeral),
+            "serverless": IS_SERVERLESS,
+        }
 
     @property
     def ready(self) -> bool:

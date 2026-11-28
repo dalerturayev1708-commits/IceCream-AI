@@ -3,7 +3,10 @@
 Resolution order:
 1. ``ICECREAM_DATA_PATH`` environment variable (explicit override).
 2. KaggleHub download of ``faraabbasi/ice-cream-sales-dataset``. KaggleHub
-   caches the files under ``~/.cache/kagglehub`` so they are fetched once.
+   caches the files under ``~/.cache/kagglehub`` (or ``$KAGGLEHUB_CACHE``) so they
+   are fetched once. On serverless hosts config.py points the cache at
+   ``/tmp/icecream-ai/kagglehub`` because the home directory is read-only;
+   that copy is ephemeral and may be re-downloaded after a cold start.
 3. KaggleHub's on-disk cache, if the network is unavailable.
 4. A CSV placed manually in the project root (see README).
 

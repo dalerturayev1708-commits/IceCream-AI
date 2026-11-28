@@ -53,7 +53,8 @@ def _bootstrap() -> None:
         _state.update(status="ready")
         log.info("Loaded trained models (best: %s)", registry.metadata["selection"]["best_model"])
     except ModelsNotReadyError:
-        log.info("No trained models found, training on the real dataset now...")
+        log.info("No trained models found in %s; training on the real dataset now...",
+                 ", ".join(map(str, registry.search_dirs)))
         try:
             _train_and_load()
         except Exception:
@@ -94,6 +95,7 @@ def health():
         "error": _state["error"],
         "trained_at": meta["trained_at"] if meta else None,
         "best_model": MODEL_NAMES[meta["selection"]["best_model"]] if meta else None,
+        "storage": registry.storage_info,
     }
 
 
@@ -173,8 +175,13 @@ def retrain():
         raise
     except Exception as exc:
         raise HTTPException(500, f"Training failed: {exc}")
+    storage = registry.storage_info
     return {
         "status": "retrained",
+        "storage": storage,
+        "note": ("Models were saved to temporary storage (/tmp). On serverless platforms this is per-instance and "
+                 "is cleared on cold starts, so the retrained models may not persist between requests.")
+        if storage["ephemeral"] else None,
         "trained_at": meta["trained_at"],
         "training_seconds": meta["training_seconds"],
         "best_model": MODEL_NAMES[meta["selection"]["best_model"]],

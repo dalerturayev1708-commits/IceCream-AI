@@ -27,7 +27,8 @@ from sklearn.neighbors import KNeighborsRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeRegressor
 
-from config import (CV_FOLDS, MODEL_KEYS, MODEL_NAMES, MODELS_DIR, NO_EVENT_LABEL, RANDOM_STATE, TEST_SIZE)
+from config import (CV_FOLDS, IS_SERVERLESS, MODEL_KEYS, MODEL_NAMES, MODELS_DIR, N_JOBS, NO_EVENT_LABEL, RANDOM_STATE,
+                    TEST_SIZE, TMP_ROOT)
 from data_analysis import analyze, binned_target, group_target
 from data_cleaning import clean_dataset
 from data_loader import identify_target, load_dataset
@@ -148,9 +149,33 @@ def _atomic_dump(obj, path: Path) -> None:
     os.replace(tmp, path)
 
 
-def run_training(models_dir: Path = MODELS_DIR) -> dict:
+def resolve_output_dir(preferred: Path = MODELS_DIR) -> Path:
+    """Return a writable directory for model artifacts.
+
+    Tries ``preferred`` first (backend/models locally, /tmp/icecream-ai/models on
+    serverless). If it is on a read-only file system (e.g. Vercel's /var/task),
+    falls back to the system temp directory. Files written under /tmp are
+    ephemeral on serverless platforms and may vanish between invocations.
+    """
+    for candidate in (Path(preferred), TMP_ROOT / "models"):
+        try:
+            candidate.mkdir(parents=True, exist_ok=True)
+            fd, probe = tempfile.mkstemp(dir=candidate, suffix=".probe")
+            os.close(fd)
+            os.remove(probe)
+        except OSError as exc:
+            log.warning("Model directory %s is not writable (%s); trying a fallback.", candidate, exc)
+            continue
+        if candidate != Path(preferred):
+            log.warning("Writing models to %s. This location is temporary and is not shared between "
+                        "serverless instances.", candidate)
+        return candidate
+    raise OSError(f"No writable directory for model artifacts (tried {preferred} and {TMP_ROOT / 'models'}).")
+
+
+def run_training(models_dir: Path | None = None) -> dict:
     t_start = time.perf_counter()
-    models_dir.mkdir(parents=True, exist_ok=True)
+    models_dir = resolve_output_dir(models_dir or MODELS_DIR)
 
     # ── 1. Data ──────────────────────────────────────────────────────────────
     loaded = load_dataset()
@@ -181,7 +206,7 @@ def run_training(models_dir: Path = MODELS_DIR) -> dict:
         search_summary = None
         if spec["grid"]:
             search = GridSearchCV(pipe, spec["grid"], cv=cv, scoring="neg_root_mean_squared_error",
-                                  n_jobs=1 if key == "random_forest" else -1, refit=True)
+                                  n_jobs=1 if key == "random_forest" else N_JOBS, refit=True)
             search.fit(X_train, y_train)
             best_pipe, best_params = search.best_estimator_, search.best_params_
             res = pd.DataFrame(search.cv_results_).sort_values("rank_test_score")
@@ -234,7 +259,7 @@ def run_training(models_dir: Path = MODELS_DIR) -> dict:
     dt_pipe = Pipeline([("prep", build_preprocessor(types, categories, scale=False)),
                         ("model", DecisionTreeRegressor(random_state=RANDOM_STATE))])
     tr_scores, va_scores = validation_curve(dt_pipe, X_train, y_train, param_name="model__max_depth",
-                                            param_range=depth_range, cv=cv, scoring="r2", n_jobs=-1)
+                                            param_range=depth_range, cv=cv, scoring="r2", n_jobs=N_JOBS)
     depth_curve = [{"depth": d, "train_r2": round(float(t.mean()), 4), "cv_r2": round(float(v.mean()), 4)}
                    for d, t, v in zip(depth_range, tr_scores, va_scores)]
 
@@ -340,6 +365,10 @@ def run_training(models_dir: Path = MODELS_DIR) -> dict:
     metadata = {
         "trained_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "training_seconds": round(time.perf_counter() - t_start, 1),
+        "storage": {
+            "models_dir": str(models_dir),
+            "ephemeral": IS_SERVERLESS or str(models_dir).startswith(str(TMP_ROOT)),
+        },
         "versions": {"python": platform.python_version(), "scikit_learn": sklearn.__version__,
                      "pandas": pd.__version__, "numpy": np.__version__},
         "target": target,

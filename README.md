@@ -82,6 +82,17 @@ cd frontend && npm run build
 cd ../backend && uvicorn main:app --port 8000   # open http://localhost:8000
 ```
 
+### Deploying to Vercel (serverless)
+
+The deployment bundle (`/var/task`) is read-only on Vercel, so the backend never writes there. When the `VERCEL` (or AWS Lambda) environment variables are present:
+
+- Training output goes to `/tmp/icecream-ai/models`. Override it with `ICECREAM_MODELS_DIR`. If the chosen directory is read-only, training falls back to `/tmp`.
+- The KaggleHub cache goes to `/tmp/icecream-ai/kagglehub`, unless `KAGGLEHUB_CACHE` is set.
+- Cross-validation runs with `n_jobs=1`, because Lambda has no `/dev/shm` for process pools. The results are identical.
+- Models are read from the writable directory first, then from pre-trained artifacts bundled in `backend/models/`, which are read-only.
+
+**`/tmp` is ephemeral.** It belongs to a single function instance, is wiped on cold starts and is not shared between instances. Models trained or retrained at runtime can disappear between requests, and a cold start without bundled models must download the data and retrain (about 30 s). `/api/health` and `/api/retrain` report `storage.ephemeral` so this is visible. To get persistent models, commit the pre-trained artifacts in `backend/models/` (currently excluded by `.gitignore`). They are then served read-only with no training on start-up.
+
 ### Dataset access
 
 `data_loader.py` resolves the dataset in this order:

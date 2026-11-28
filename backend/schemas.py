@@ -39,3 +39,5 @@ class RetrainResponse(BaseModel):
     training_seconds: float
     best_model: str
     models: list[dict]
+    storage: dict
+    note: str | None = None
