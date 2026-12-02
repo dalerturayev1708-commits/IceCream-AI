@@ -354,8 +354,16 @@ def run_training(models_dir: Path | None = None) -> dict:
     # ── 6. Persist ───────────────────────────────────────────────────────────
     for key in MODEL_KEYS:
         _atomic_dump(fitted[key], models_dir / f"{key}.joblib")
-    _atomic_dump({"X_train": X_train.reset_index(drop=True), "y_train": y_train.reset_index(drop=True)},
-                 models_dir / "training_reference.joblib")
+    # Saved as plain numpy arrays, not pandas objects: pandas 3 backs text
+    # (including column labels) with pyarrow when it is installed, and such
+    # pickles cannot be loaded where pyarrow is absent (e.g. on Vercel).
+    X_ref = X_train.reset_index(drop=True)
+    _atomic_dump({
+        "columns": [str(c) for c in X_ref.columns],
+        "X_train": {str(c): X_ref[c].to_numpy(dtype=None if pd.api.types.is_numeric_dtype(X_ref[c]) else object)
+                    for c in X_ref.columns},
+        "y_train": y_train.reset_index(drop=True).to_numpy(dtype=float),
+    }, models_dir / "training_reference.joblib")
 
     source = {"label": loaded.source, "file": loaded.path.name, "kaggle_id": "faraabbasi/ice-cream-sales-dataset",
               "csv_files_found": [Path(f).name for f in loaded.candidates]}

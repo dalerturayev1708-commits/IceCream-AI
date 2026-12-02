@@ -23,6 +23,17 @@ class ModelsNotReadyError(RuntimeError):
     pass
 
 
+def _reference_frames(raw: dict) -> dict:
+    """Rebuild the training reference saved by train.py as numpy arrays.
+
+    Older artifacts stored pandas objects directly; those are passed through.
+    """
+    if "columns" not in raw:
+        return raw
+    return {"X_train": pd.DataFrame({c: raw["X_train"][c] for c in raw["columns"]}),
+            "y_train": pd.Series(raw["y_train"])}
+
+
 def _num(v):
     if v is None:
         return None
@@ -71,7 +82,7 @@ class ModelRegistry:
         models = {k: joblib.load(src / f"{k}.joblib") for k in MODEL_KEYS}
         metadata = json.loads((src / "metadata.json").read_text(encoding="utf-8"))
         dataset_info = json.loads((src / "dataset_info.json").read_text(encoding="utf-8"))
-        reference = joblib.load(src / "training_reference.joblib")
+        reference = _reference_frames(joblib.load(src / "training_reference.joblib"))
         role_map = {f["role"]: f["name"] for f in dataset_info["feature_schema"] if f.get("role")}
         missing = [f for f in metadata["features"] if f not in role_map.values()]
         if missing:
