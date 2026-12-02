@@ -1,0 +1,11 @@
+# Runtime dependencies of the Vercel function (api/index.py).
+# Versions match the ones the bundled models in backend/models/ were trained
+# with: joblib pickles must be loaded with the same scikit-learn version.
+# Local development uses backend/requirements.txt.
+fastapi==0.115.6
+pydantic==2.9.2
+pandas==3.1.0
+numpy==2.5.2
+scikit-learn==1.9.1
+scipy==1.17.1
+joblib==1.5.3

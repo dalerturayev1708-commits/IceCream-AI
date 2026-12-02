@@ -5,6 +5,7 @@ Start:  uvicorn main:app --reload --port 8000   (from the backend/ folder)
 from __future__ import annotations
 
 import logging
+import os
 import threading
 import time
 from contextlib import asynccontextmanager
@@ -14,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from config import FRONTEND_DIST, MODEL_NAMES
+from config import FRONTEND_DIST, IS_SERVERLESS, MODEL_NAMES
 from data_loader import DatasetUnavailableError
 from prediction import ModelsNotReadyError, registry
 from schemas import PredictRequest, RetrainResponse
@@ -61,9 +62,35 @@ def _bootstrap() -> None:
             pass  # state already records the error
 
 
+def _load_bundled() -> bool:
+    """Serverless start-up: load the pre-trained models synchronously.
+
+    Vercel freezes the instance between requests, so a background training
+    thread would never finish. The trained artifacts are committed in
+    backend/models/ and loading them takes well under a second.
+    """
+    if registry.ready:
+        return True
+    try:
+        registry.load()
+        _state.update(status="ready", error=None)
+        return True
+    except ModelsNotReadyError as exc:
+        _state.update(status="error", error=f"{exc} Commit backend/models/ or call POST /api/retrain.")
+    except Exception as exc:  # corrupt/incompatible artifacts
+        log.exception("Could not load bundled models")
+        _state.update(status="error", error=f"Could not load the trained models: {exc}")
+    return False
+
+
+if IS_SERVERLESS:
+    _load_bundled()
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    threading.Thread(target=_bootstrap, daemon=True).start()
+    if not IS_SERVERLESS:
+        threading.Thread(target=_bootstrap, daemon=True).start()
     yield
 
 
@@ -71,7 +98,8 @@ app = FastAPI(title="ICECREAM AI API", version="1.0.0", lifespan=lifespan,
               description="Ice cream sales prediction with four scikit-learn regressors trained on the Kaggle dataset.")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173",
+                   *[o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]],
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
@@ -80,6 +108,8 @@ app.add_middleware(
 def _ensure_ready() -> None:
     if registry.ready:
         return
+    if IS_SERVERLESS and _state["status"] != "training" and _load_bundled():
+        return
     if _state["status"] == "error":
         raise HTTPException(503, _state["error"])
     raise HTTPException(503, "Models are training on the dataset. This takes about a minute on first start.")
@@ -87,6 +117,8 @@ def _ensure_ready() -> None:
 
 @app.get("/api/health")
 def health():
+    if IS_SERVERLESS and not registry.ready and _state["status"] != "training":
+        _load_bundled()
     meta = registry.metadata
     return {
         "status": "ok" if registry.ready else _state["status"],

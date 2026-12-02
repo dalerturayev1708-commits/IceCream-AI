@@ -1,0 +1,5041 @@
+{
+ "trained_at": "2026-11-28T17:32:27+00:00",
+ "training_seconds": 23.2,
+ "versions": {
+  "python": "3.13.14",
+  "scikit_learn": "1.9.1",
+  "pandas": "3.1.0",
+  "numpy": "2.5.2"
+ },
+ "target": "Sales_Revenue",
+ "features": [
+  "Temperature",
+  "Humidity",
+  "Is_Weekend",
+  "Rainfall_Intensity"
+ ],
+ "feature_types": {
+  "continuous": [
+   "Temperature",
+   "Humidity"
+  ],
+  "binary": [
+   "Is_Weekend"
+  ],
+  "categorical": [
+   "Rainfall_Intensity"
+  ]
+ },
+ "categories": {
+  "Rainfall_Intensity": [
+   "None",
+   "Light",
+   "Moderate",
+   "Heavy",
+   "Extreme"
+  ]
+ },
+ "split": {
+  "strategy": "Shuffled random hold-out",
+  "test_size": 0.2,
+  "random_state": 42,
+  "train_rows": 15818,
+  "test_rows": 3955,
+  "cv_folds": 5,
+  "cv": "KFold(n_splits=5, shuffle=True, random_state=42) on the training set only",
+  "reason": "No date, timestamp or sequence column exists, and row order carries no time information, so the rows are treated as independent days. A shuffled random split (test_size=0.2, random_state=42) cannot leak future information here. A chronological split would be needed only if dates were present."
+ },
+ "selection": {
+  "rule": "Lowest mean 5-fold cross-validated RMSE on the training set (tie-break: MAE). The untouched test set then confirms the choice; R² is supporting information.",
+  "best_model": "random_forest",
+  "ranking": [
+   "random_forest",
+   "decision_tree",
+   "knn",
+   "linear_regression"
+  ],
+  "test_ranking": [
+   "random_forest",
+   "decision_tree",
+   "knn",
+   "linear_regression"
+  ],
+  "test_agrees": true,
+  "cv_note": "Hyper-parameters were tuned with GridSearchCV on the same folds, so CV scores of tuned models are slightly optimistic. The hold-out test scores are the unbiased estimate."
+ },
+ "models": [
+  {
+   "key": "linear_regression",
+   "name": "Linear Regression",
+   "family": "Parametric · linear",
+   "hyperparameters": {
+    "(none)": "ordinary least squares"
+   },
+   "search": null,
+   "test": {
+    "mae": 206.879,
+    "rmse": 253.953,
+    "r2": 0.3519
+   },
+   "train": {
+    "mae": 205.085,
+    "rmse": 250.465,
+    "r2": 0.3471
+   },
+   "cv": {
+    "folds": 5,
+    "r2_mean": 0.346,
+    "r2_std": 0.0112,
+    "r2_folds": [
+     0.3494,
+     0.3534,
+     0.3237,
+     0.351,
+     0.3524
+    ],
+    "train_r2_mean": 0.3472,
+    "rmse_mean": 250.609,
+    "rmse_std": 3.668,
+    "mae_mean": 205.213
+   },
+   "fit_seconds": 0.2,
+   "rank": 4,
+   "test_rank": 4
+  },
+  {
+   "key": "decision_tree",
+   "name": "Decision Tree",
+   "family": "Non-parametric · rule-based",
+   "hyperparameters": {
+    "max_depth": 12,
+    "min_samples_leaf": 10
+   },
+   "search": {
+    "candidates": 24,
+    "top": [
+     {
+      "params": {
+       "max_depth": 12,
+       "min_samples_leaf": 10
+      },
+      "cv_rmse": 78.47
+     },
+     {
+      "params": {
+       "max_depth": "None",
+       "min_samples_leaf": 10
+      },
+      "cv_rmse": 78.52
+     },
+     {
+      "params": {
+       "max_depth": 10,
+       "min_samples_leaf": 1
+      },
+      "cv_rmse": 80.53
+     },
+     {
+      "params": {
+       "max_depth": 10,
+       "min_samples_leaf": 10
+      },
+      "cv_rmse": 81.21
+     },
+     {
+      "params": {
+       "max_depth": 12,
+       "min_samples_leaf": 1
+      },
+      "cv_rmse": 81.53
+     }
+    ]
+   },
+   "test": {
+    "mae": 53.237,
+    "rmse": 78.62,
+    "r2": 0.9379
+   },
+   "train": {
+    "mae": 46.484,
+    "rmse": 65.785,
+    "r2": 0.955
+   },
+   "cv": {
+    "folds": 5,
+    "r2_mean": 0.9358,
+    "r2_std": 0.0022,
+    "r2_folds": [
+     0.9361,
+     0.9389,
+     0.9357,
+     0.9366,
+     0.932
+    ],
+    "train_r2_mean": 0.9536,
+    "rmse_mean": 78.469,
+    "rmse_std": 1.202,
+    "mae_mean": 54.906
+   },
+   "fit_seconds": 4.48,
+   "rank": 2,
+   "test_rank": 2
+  },
+  {
+   "key": "random_forest",
+   "name": "Random Forest",
+   "family": "Ensemble · bagged trees",
+   "hyperparameters": {
+    "max_depth": 16,
+    "min_samples_leaf": 5
+   },
+   "search": {
+    "candidates": 6,
+    "top": [
+     {
+      "params": {
+       "max_depth": 16,
+       "min_samples_leaf": 5
+      },
+      "cv_rmse": 71.14
+     },
+     {
+      "params": {
+       "max_depth": "None",
+       "min_samples_leaf": 5
+      },
+      "cv_rmse": 71.46
+     },
+     {
+      "params": {
+       "max_depth": 10,
+       "min_samples_leaf": 5
+      },
+      "cv_rmse": 73.08
+     },
+     {
+      "params": {
+       "max_depth": 16,
+       "min_samples_leaf": 15
+      },
+      "cv_rmse": 74.42
+     },
+     {
+      "params": {
+       "max_depth": "None",
+       "min_samples_leaf": 15
+      },
+      "cv_rmse": 74.46
+     }
+    ]
+   },
+   "test": {
+    "mae": 47.959,
+    "rmse": 70.694,
+    "r2": 0.9498
+   },
+   "train": {
+    "mae": 38.515,
+    "rmse": 56.154,
+    "r2": 0.9672
+   },
+   "cv": {
+    "folds": 5,
+    "r2_mean": 0.9472,
+    "r2_std": 0.0034,
+    "r2_folds": [
+     0.9468,
+     0.9503,
+     0.9472,
+     0.9507,
+     0.9411
+    ],
+    "train_r2_mean": 0.9668,
+    "rmse_mean": 71.143,
+    "rmse_std": 2.288,
+    "mae_mean": 49.277
+   },
+   "fit_seconds": 12.14,
+   "rank": 1,
+   "test_rank": 1
+  },
+  {
+   "key": "knn",
+   "name": "KNN Regressor",
+   "family": "Instance-based · distance",
+   "hyperparameters": {
+    "n_neighbors": 10,
+    "weights": "distance"
+   },
+   "search": {
+    "candidates": 12,
+    "top": [
+     {
+      "params": {
+       "n_neighbors": 10,
+       "weights": "distance"
+      },
+      "cv_rmse": 86.99
+     },
+     {
+      "params": {
+       "n_neighbors": 15,
+       "weights": "distance"
+      },
+      "cv_rmse": 87.58
+     },
+     {
+      "params": {
+       "n_neighbors": 10,
+       "weights": "uniform"
+      },
+      "cv_rmse": 87.87
+     },
+     {
+      "params": {
+       "n_neighbors": 5,
+       "weights": "uniform"
+      },
+      "cv_rmse": 88.06
+     },
+     {
+      "params": {
+       "n_neighbors": 20,
+       "weights": "distance"
+      },
+      "cv_rmse": 88.56
+     }
+    ]
+   },
+   "test": {
+    "mae": 54.392,
+    "rmse": 85.143,
+    "r2": 0.9271
+   },
+   "train": {
+    "mae": 0.055,
+    "rmse": 3.878,
+    "r2": 0.9998
+   },
+   "cv": {
+    "folds": 5,
+    "r2_mean": 0.9212,
+    "r2_std": 0.0039,
+    "r2_folds": [
+     0.923,
+     0.9213,
+     0.9258,
+     0.9217,
+     0.914
+    ],
+    "train_r2_mean": 0.9999,
+    "rmse_mean": 86.992,
+    "rmse_std": 2.626,
+    "mae_mean": 55.854
+   },
+   "fit_seconds": 1.44,
+   "rank": 3,
+   "test_rank": 3
+  }
+ ],
+ "test_predictions_sample": [
+  {
+   "actual": 648.1,
+   "linear_regression": 842.1,
+   "decision_tree": 678.5,
+   "random_forest": 683.1,
+   "knn": 703.5
+  },
+  {
+   "actual": 901.1,
+   "linear_regression": 906.5,
+   "decision_tree": 886.6,
+   "random_forest": 929.1,
+   "knn": 583.5
+  },
+  {
+   "actual": 1066.5,
+   "linear_regression": 1046.6,
+   "decision_tree": 1126.9,
+   "random_forest": 1102.9,
+   "knn": 1098.9
+  },
+  {
+   "actual": 768.3,
+   "linear_regression": 1017.9,
+   "decision_tree": 787.5,
+   "random_forest": 780.3,
+   "knn": 841.4
+  },
+  {
+   "actual": 362.6,
+   "linear_regression": 418.7,
+   "decision_tree": 410.5,
+   "random_forest": 421.7,
+   "knn": 298.8
+  },
+  {
+   "actual": 687.2,
+   "linear_regression": 815.2,
+   "decision_tree": 678.5,
+   "random_forest": 697.2,
+   "knn": 679.5
+  },
+  {
+   "actual": 940.5,
+   "linear_regression": 659.3,
+   "decision_tree": 779.3,
+   "random_forest": 818.7,
+   "knn": 879.1
+  },
+  {
+   "actual": 838.1,
+   "linear_regression": 639.5,
+   "decision_tree": 791.0,
+   "random_forest": 818.4,
+   "knn": 858.7
+  },
+  {
+   "actual": 605.4,
+   "linear_regression": 695.6,
+   "decision_tree": 686.7,
+   "random_forest": 679.5,
+   "knn": 675.1
+  },
+  {
+   "actual": 651.1,
+   "linear_regression": 903.2,
+   "decision_tree": 629.2,
+   "random_forest": 642.6,
+   "knn": 642.0
+  },
+  {
+   "actual": 792.0,
+   "linear_regression": 779.5,
+   "decision_tree": 771.4,
+   "random_forest": 780.8,
+   "knn": 781.1
+  },
+  {
+   "actual": 710.0,
+   "linear_regression": 921.7,
+   "decision_tree": 673.9,
+   "random_forest": 680.4,
+   "knn": 669.2
+  },
+  {
+   "actual": 577.9,
+   "linear_regression": 866.9,
+   "decision_tree": 887.8,
+   "random_forest": 879.3,
+   "knn": 721.5
+  },
+  {
+   "actual": 494.7,
+   "linear_regression": 863.4,
+   "decision_tree": 510.0,
+   "random_forest": 498.6,
+   "knn": 597.7
+  },
+  {
+   "actual": 1022.3,
+   "linear_regression": 1020.3,
+   "decision_tree": 979.6,
+   "random_forest": 954.2,
+   "knn": 933.1
+  },
+  {
+   "actual": 691.4,
+   "linear_regression": 590.4,
+   "decision_tree": 689.0,
+   "random_forest": 697.6,
+   "knn": 705.7
+  },
+  {
+   "actual": 1301.2,
+   "linear_regression": 612.0,
+   "decision_tree": 1333.2,
+   "random_forest": 1319.4,
+   "knn": 1224.3
+  },
+  {
+   "actual": 816.4,
+   "linear_regression": 933.6,
+   "decision_tree": 843.9,
+   "random_forest": 829.4,
+   "knn": 828.3
+  },
+  {
+   "actual": 1166.9,
+   "linear_regression": 1009.7,
+   "decision_tree": 1199.2,
+   "random_forest": 1205.7,
+   "knn": 1155.1
+  },
+  {
+   "actual": 655.5,
+   "linear_regression": 724.9,
+   "decision_tree": 633.2,
+   "random_forest": 637.6,
+   "knn": 667.6
+  },
+  {
+   "actual": 865.1,
+   "linear_regression": 622.9,
+   "decision_tree": 857.9,
+   "random_forest": 862.3,
+   "knn": 906.8
+  },
+  {
+   "actual": 676.6,
+   "linear_regression": 736.3,
+   "decision_tree": 571.5,
+   "random_forest": 616.5,
+   "knn": 620.6
+  },
+  {
+   "actual": 609.0,
+   "linear_regression": 878.7,
+   "decision_tree": 575.3,
+   "random_forest": 593.6,
+   "knn": 595.3
+  },
+  {
+   "actual": 614.6,
+   "linear_regression": 701.0,
+   "decision_tree": 635.0,
+   "random_forest": 654.7,
+   "knn": 648.9
+  },
+  {
+   "actual": 1009.4,
+   "linear_regression": 1059.0,
+   "decision_tree": 1091.8,
+   "random_forest": 1083.4,
+   "knn": 1068.5
+  },
+  {
+   "actual": 351.2,
+   "linear_regression": 756.1,
+   "decision_tree": 427.2,
+   "random_forest": 424.7,
+   "knn": 433.3
+  },
+  {
+   "actual": 557.6,
+   "linear_regression": 852.6,
+   "decision_tree": 571.5,
+   "random_forest": 517.6,
+   "knn": 514.1
+  },
+  {
+   "actual": 768.4,
+   "linear_regression": 1011.2,
+   "decision_tree": 739.4,
+   "random_forest": 762.0,
+   "knn": 779.5
+  },
+  {
+   "actual": 776.2,
+   "linear_regression": 635.6,
+   "decision_tree": 818.4,
+   "random_forest": 821.7,
+   "knn": 822.2
+  },
+  {
+   "actual": 939.4,
+   "linear_regression": 1012.7,
+   "decision_tree": 937.7,
+   "random_forest": 923.5,
+   "knn": 916.8
+  },
+  {
+   "actual": 721.7,
+   "linear_regression": 974.3,
+   "decision_tree": 743.5,
+   "random_forest": 756.7,
+   "knn": 699.5
+  },
+  {
+   "actual": 684.3,
+   "linear_regression": 623.5,
+   "decision_tree": 656.5,
+   "random_forest": 596.9,
+   "knn": 614.1
+  },
+  {
+   "actual": 1301.1,
+   "linear_regression": 1081.4,
+   "decision_tree": 1337.6,
+   "random_forest": 1354.5,
+   "knn": 1342.5
+  },
+  {
+   "actual": 1649.5,
+   "linear_regression": 1124.5,
+   "decision_tree": 1574.8,
+   "random_forest": 1570.4,
+   "knn": 1602.8
+  },
+  {
+   "actual": 1442.5,
+   "linear_regression": 1188.2,
+   "decision_tree": 1404.4,
+   "random_forest": 1415.7,
+   "knn": 1450.3
+  },
+  {
+   "actual": 545.4,
+   "linear_regression": 643.8,
+   "decision_tree": 580.9,
+   "random_forest": 569.1,
+   "knn": 589.8
+  },
+  {
+   "actual": 530.6,
+   "linear_regression": 774.1,
+   "decision_tree": 571.5,
+   "random_forest": 574.1,
+   "knn": 595.6
+  },
+  {
+   "actual": 648.9,
+   "linear_regression": 878.3,
+   "decision_tree": 575.3,
+   "random_forest": 604.7,
+   "knn": 631.0
+  },
+  {
+   "actual": 651.9,
+   "linear_regression": 821.1,
+   "decision_tree": 678.5,
+   "random_forest": 669.2,
+   "knn": 682.0
+  },
+  {
+   "actual": 683.5,
+   "linear_regression": 881.9,
+   "decision_tree": 743.5,
+   "random_forest": 675.8,
+   "knn": 692.5
+  },
+  {
+   "actual": 508.5,
+   "linear_regression": 894.8,
+   "decision_tree": 629.2,
+   "random_forest": 606.2,
+   "knn": 848.0
+  },
+  {
+   "actual": 1115.2,
+   "linear_regression": 1054.0,
+   "decision_tree": 1138.6,
+   "random_forest": 1117.8,
+   "knn": 1099.6
+  },
+  {
+   "actual": 1208.6,
+   "linear_regression": 1112.2,
+   "decision_tree": 1153.1,
+   "random_forest": 1136.2,
+   "knn": 1124.8
+  },
+  {
+   "actual": 703.8,
+   "linear_regression": 909.2,
+   "decision_tree": 673.9,
+   "random_forest": 689.5,
+   "knn": 698.3
+  },
+  {
+   "actual": 614.3,
+   "linear_regression": 526.3,
+   "decision_tree": 638.9,
+   "random_forest": 610.5,
+   "knn": 625.8
+  },
+  {
+   "actual": 1725.6,
+   "linear_regression": 1163.2,
+   "decision_tree": 1786.8,
+   "random_forest": 1692.3,
+   "knn": 1687.9
+  },
+  {
+   "actual": 603.6,
+   "linear_regression": 692.8,
+   "decision_tree": 633.2,
+   "random_forest": 633.3,
+   "knn": 613.0
+  },
+  {
+   "actual": 999.0,
+   "linear_regression": 1078.2,
+   "decision_tree": 932.9,
+   "random_forest": 942.1,
+   "knn": 950.2
+  },
+  {
+   "actual": 907.3,
+   "linear_regression": 697.5,
+   "decision_tree": 929.1,
+   "random_forest": 936.9,
+   "knn": 890.2
+  },
+  {
+   "actual": 878.1,
+   "linear_regression": 992.9,
+   "decision_tree": 843.5,
+   "random_forest": 885.2,
+   "knn": 875.0
+  },
+  {
+   "actual": 700.1,
+   "linear_regression": 930.0,
+   "decision_tree": 673.9,
+   "random_forest": 649.7,
+   "knn": 658.8
+  },
+  {
+   "actual": 1028.9,
+   "linear_regression": 918.8,
+   "decision_tree": 1002.4,
+   "random_forest": 1050.9,
+   "knn": 1003.7
+  },
+  {
+   "actual": 1257.8,
+   "linear_regression": 1149.7,
+   "decision_tree": 1248.8,
+   "random_forest": 1263.3,
+   "knn": 1288.6
+  },
+  {
+   "actual": 787.4,
+   "linear_regression": 950.8,
+   "decision_tree": 807.1,
+   "random_forest": 804.8,
+   "knn": 796.6
+  },
+  {
+   "actual": 952.6,
+   "linear_regression": 1013.2,
+   "decision_tree": 921.1,
+   "random_forest": 901.7,
+   "knn": 921.7
+  },
+  {
+   "actual": 714.3,
+   "linear_regression": 971.5,
+   "decision_tree": 693.7,
+   "random_forest": 686.7,
+   "knn": 676.1
+  },
+  {
+   "actual": 525.5,
+   "linear_regression": 837.9,
+   "decision_tree": 571.5,
+   "random_forest": 554.9,
+   "knn": 555.5
+  },
+  {
+   "actual": 784.2,
+   "linear_regression": 644.1,
+   "decision_tree": 750.6,
+   "random_forest": 762.1,
+   "knn": 791.2
+  },
+  {
+   "actual": 696.7,
+   "linear_regression": 901.7,
+   "decision_tree": 622.9,
+   "random_forest": 658.4,
+   "knn": 678.8
+  },
+  {
+   "actual": 1111.8,
+   "linear_regression": 1056.2,
+   "decision_tree": 1065.7,
+   "random_forest": 1074.3,
+   "knn": 1091.0
+  },
+  {
+   "actual": 1689.2,
+   "linear_regression": 1160.7,
+   "decision_tree": 1742.0,
+   "random_forest": 1745.4,
+   "knn": 1759.9
+  },
+  {
+   "actual": 814.1,
+   "linear_regression": 1029.9,
+   "decision_tree": 778.4,
+   "random_forest": 798.1,
+   "knn": 829.9
+  },
+  {
+   "actual": 1110.9,
+   "linear_regression": 828.9,
+   "decision_tree": 1113.6,
+   "random_forest": 1148.8,
+   "knn": 977.9
+  },
+  {
+   "actual": 1047.3,
+   "linear_regression": 982.8,
+   "decision_tree": 1070.5,
+   "random_forest": 1043.2,
+   "knn": 1049.2
+  },
+  {
+   "actual": 685.9,
+   "linear_regression": 919.8,
+   "decision_tree": 673.9,
+   "random_forest": 686.3,
+   "knn": 702.8
+  },
+  {
+   "actual": 1316.1,
+   "linear_regression": 1075.2,
+   "decision_tree": 1170.4,
+   "random_forest": 1177.1,
+   "knn": 1214.5
+  },
+  {
+   "actual": 538.1,
+   "linear_regression": 803.1,
+   "decision_tree": 571.5,
+   "random_forest": 567.0,
+   "knn": 572.3
+  },
+  {
+   "actual": 447.0,
+   "linear_regression": 577.7,
+   "decision_tree": 435.4,
+   "random_forest": 507.0,
+   "knn": 499.1
+  },
+  {
+   "actual": 1066.3,
+   "linear_regression": 676.5,
+   "decision_tree": 1051.9,
+   "random_forest": 1028.2,
+   "knn": 1022.8
+  },
+  {
+   "actual": 686.3,
+   "linear_regression": 619.8,
+   "decision_tree": 689.3,
+   "random_forest": 667.7,
+   "knn": 627.9
+  },
+  {
+   "actual": 1504.2,
+   "linear_regression": 1193.4,
+   "decision_tree": 1544.2,
+   "random_forest": 1521.4,
+   "knn": 1493.3
+  },
+  {
+   "actual": 661.5,
+   "linear_regression": 659.6,
+   "decision_tree": 688.4,
+   "random_forest": 678.0,
+   "knn": 687.8
+  },
+  {
+   "actual": 523.2,
+   "linear_regression": 842.3,
+   "decision_tree": 524.9,
+   "random_forest": 519.0,
+   "knn": 659.0
+  },
+  {
+   "actual": 759.8,
+   "linear_regression": 673.4,
+   "decision_tree": 750.6,
+   "random_forest": 755.8,
+   "knn": 765.5
+  },
+  {
+   "actual": 1061.3,
+   "linear_regression": 505.4,
+   "decision_tree": 1008.2,
+   "random_forest": 1024.7,
+   "knn": 930.3
+  },
+  {
+   "actual": 1394.5,
+   "linear_regression": 1091.0,
+   "decision_tree": 1424.0,
+   "random_forest": 1410.0,
+   "knn": 1403.0
+  },
+  {
+   "actual": 1243.7,
+   "linear_regression": 1083.6,
+   "decision_tree": 1276.2,
+   "random_forest": 1252.0,
+   "knn": 1234.5
+  },
+  {
+   "actual": 927.4,
+   "linear_regression": 1017.5,
+   "decision_tree": 937.7,
+   "random_forest": 910.5,
+   "knn": 913.9
+  },
+  {
+   "actual": 367.7,
+   "linear_regression": 858.6,
+   "decision_tree": 448.5,
+   "random_forest": 476.7,
+   "knn": 525.9
+  },
+  {
+   "actual": 807.9,
+   "linear_regression": 772.6,
+   "decision_tree": 771.4,
+   "random_forest": 769.8,
+   "knn": 787.7
+  },
+  {
+   "actual": 1459.7,
+   "linear_regression": 1122.2,
+   "decision_tree": 1435.1,
+   "random_forest": 1482.0,
+   "knn": 1461.0
+  },
+  {
+   "actual": 625.2,
+   "linear_regression": 964.5,
+   "decision_tree": 693.7,
+   "random_forest": 672.9,
+   "knn": 704.2
+  },
+  {
+   "actual": 618.7,
+   "linear_regression": 880.9,
+   "decision_tree": 622.9,
+   "random_forest": 624.9,
+   "knn": 584.4
+  },
+  {
+   "actual": 727.3,
+   "linear_regression": 653.1,
+   "decision_tree": 750.6,
+   "random_forest": 724.5,
+   "knn": 764.7
+  },
+  {
+   "actual": 783.1,
+   "linear_regression": 964.8,
+   "decision_tree": 743.5,
+   "random_forest": 786.0,
+   "knn": 780.9
+  },
+  {
+   "actual": 1082.8,
+   "linear_regression": 575.2,
+   "decision_tree": 1032.8,
+   "random_forest": 1042.6,
+   "knn": 1050.1
+  },
+  {
+   "actual": 820.6,
+   "linear_regression": 940.2,
+   "decision_tree": 743.5,
+   "random_forest": 757.2,
+   "knn": 725.7
+  },
+  {
+   "actual": 768.0,
+   "linear_regression": 724.4,
+   "decision_tree": 779.3,
+   "random_forest": 818.3,
+   "knn": 857.0
+  },
+  {
+   "actual": 1091.0,
+   "linear_regression": 997.4,
+   "decision_tree": 1123.2,
+   "random_forest": 1126.1,
+   "knn": 1130.7
+  },
+  {
+   "actual": 594.1,
+   "linear_regression": 838.5,
+   "decision_tree": 575.3,
+   "random_forest": 572.1,
+   "knn": 634.1
+  },
+  {
+   "actual": 932.0,
+   "linear_regression": 974.2,
+   "decision_tree": 843.5,
+   "random_forest": 846.7,
+   "knn": 791.4
+  },
+  {
+   "actual": 674.8,
+   "linear_regression": 871.3,
+   "decision_tree": 673.9,
+   "random_forest": 672.0,
+   "knn": 691.9
+  },
+  {
+   "actual": 1639.5,
+   "linear_regression": 1153.1,
+   "decision_tree": 1642.4,
+   "random_forest": 1650.5,
+   "knn": 1654.0
+  },
+  {
+   "actual": 1133.6,
+   "linear_regression": 565.8,
+   "decision_tree": 1118.9,
+   "random_forest": 1121.7,
+   "knn": 1127.8
+  },
+  {
+   "actual": 683.6,
+   "linear_regression": 920.7,
+   "decision_tree": 673.9,
+   "random_forest": 676.7,
+   "knn": 675.0
+  },
+  {
+   "actual": 754.5,
+   "linear_regression": 591.4,
+   "decision_tree": 741.8,
+   "random_forest": 739.8,
+   "knn": 732.9
+  },
+  {
+   "actual": 700.0,
+   "linear_regression": 868.4,
+   "decision_tree": 673.9,
+   "random_forest": 673.3,
+   "knn": 667.4
+  },
+  {
+   "actual": 935.8,
+   "linear_regression": 1013.3,
+   "decision_tree": 943.0,
+   "random_forest": 947.9,
+   "knn": 944.8
+  },
+  {
+   "actual": 1147.9,
+   "linear_regression": 1031.2,
+   "decision_tree": 1100.1,
+   "random_forest": 1101.9,
+   "knn": 1097.4
+  },
+  {
+   "actual": 520.4,
+   "linear_regression": 885.9,
+   "decision_tree": 622.9,
+   "random_forest": 628.9,
+   "knn": 631.1
+  },
+  {
+   "actual": 414.2,
+   "linear_regression": 740.1,
+   "decision_tree": 465.0,
+   "random_forest": 411.6,
+   "knn": 513.7
+  },
+  {
+   "actual": 1164.8,
+   "linear_regression": 932.2,
+   "decision_tree": 1391.3,
+   "random_forest": 1365.4,
+   "knn": 1153.5
+  },
+  {
+   "actual": 821.8,
+   "linear_regression": 745.5,
+   "decision_tree": 857.2,
+   "random_forest": 841.9,
+   "knn": 839.5
+  },
+  {
+   "actual": 1742.1,
+   "linear_regression": 1157.4,
+   "decision_tree": 1782.9,
+   "random_forest": 1735.6,
+   "knn": 1701.1
+  },
+  {
+   "actual": 1010.0,
+   "linear_regression": 603.1,
+   "decision_tree": 958.8,
+   "random_forest": 966.1,
+   "knn": 953.9
+  },
+  {
+   "actual": 519.3,
+   "linear_regression": 663.3,
+   "decision_tree": 580.9,
+   "random_forest": 557.7,
+   "knn": 547.7
+  },
+  {
+   "actual": 831.9,
+   "linear_regression": 964.0,
+   "decision_tree": 839.9,
+   "random_forest": 810.6,
+   "knn": 841.8
+  },
+  {
+   "actual": 846.2,
+   "linear_regression": 979.7,
+   "decision_tree": 843.5,
+   "random_forest": 866.7,
+   "knn": 864.9
+  },
+  {
+   "actual": 611.2,
+   "linear_regression": 872.3,
+   "decision_tree": 629.2,
+   "random_forest": 643.8,
+   "knn": 685.2
+  },
+  {
+   "actual": 791.7,
+   "linear_regression": 793.3,
+   "decision_tree": 948.8,
+   "random_forest": 858.3,
+   "knn": 803.1
+  },
+  {
+   "actual": 647.6,
+   "linear_regression": 828.6,
+   "decision_tree": 678.5,
+   "random_forest": 689.4,
+   "knn": 703.0
+  },
+  {
+   "actual": 787.8,
+   "linear_regression": 947.7,
+   "decision_tree": 743.5,
+   "random_forest": 774.2,
+   "knn": 773.0
+  },
+  {
+   "actual": 812.8,
+   "linear_regression": 752.2,
+   "decision_tree": 831.4,
+   "random_forest": 818.0,
+   "knn": 825.3
+  },
+  {
+   "actual": 1030.2,
+   "linear_regression": 947.7,
+   "decision_tree": 933.7,
+   "random_forest": 942.3,
+   "knn": 773.1
+  },
+  {
+   "actual": 693.8,
+   "linear_regression": 931.3,
+   "decision_tree": 1015.5,
+   "random_forest": 921.5,
+   "knn": 670.2
+  },
+  {
+   "actual": 945.8,
+   "linear_regression": 590.2,
+   "decision_tree": 1003.3,
+   "random_forest": 995.5,
+   "knn": 997.3
+  },
+  {
+   "actual": 797.7,
+   "linear_regression": 622.2,
+   "decision_tree": 829.6,
+   "random_forest": 842.2,
+   "knn": 844.4
+  },
+  {
+   "actual": 722.1,
+   "linear_regression": 992.8,
+   "decision_tree": 739.4,
+   "random_forest": 715.2,
+   "knn": 700.1
+  },
+  {
+   "actual": 1402.9,
+   "linear_regression": 1043.8,
+   "decision_tree": 1373.0,
+   "random_forest": 1367.1,
+   "knn": 1323.9
+  },
+  {
+   "actual": 1393.8,
+   "linear_regression": 1102.0,
+   "decision_tree": 1442.1,
+   "random_forest": 1389.3,
+   "knn": 1395.5
+  },
+  {
+   "actual": 816.5,
+   "linear_regression": 926.8,
+   "decision_tree": 776.5,
+   "random_forest": 830.6,
+   "knn": 788.5
+  },
+  {
+   "actual": 715.4,
+   "linear_regression": 910.6,
+   "decision_tree": 673.9,
+   "random_forest": 660.8,
+   "knn": 667.8
+  },
+  {
+   "actual": 1345.4,
+   "linear_regression": 1075.1,
+   "decision_tree": 1310.7,
+   "random_forest": 1317.3,
+   "knn": 1286.2
+  },
+  {
+   "actual": 627.4,
+   "linear_regression": 943.7,
+   "decision_tree": 572.1,
+   "random_forest": 621.6,
+   "knn": 648.9
+  },
+  {
+   "actual": 967.9,
+   "linear_regression": 1006.5,
+   "decision_tree": 868.5,
+   "random_forest": 882.6,
+   "knn": 880.6
+  },
+  {
+   "actual": 566.7,
+   "linear_regression": 713.1,
+   "decision_tree": 633.2,
+   "random_forest": 602.5,
+   "knn": 613.4
+  },
+  {
+   "actual": 1133.1,
+   "linear_regression": 1046.4,
+   "decision_tree": 1098.2,
+   "random_forest": 1102.4,
+   "knn": 1110.7
+  },
+  {
+   "actual": 873.6,
+   "linear_regression": 961.2,
+   "decision_tree": 743.5,
+   "random_forest": 789.3,
+   "knn": 754.0
+  },
+  {
+   "actual": 701.4,
+   "linear_regression": 800.3,
+   "decision_tree": 712.3,
+   "random_forest": 721.5,
+   "knn": 749.9
+  },
+  {
+   "actual": 522.9,
+   "linear_regression": 901.8,
+   "decision_tree": 622.9,
+   "random_forest": 649.2,
+   "knn": 652.8
+  },
+  {
+   "actual": 1064.0,
+   "linear_regression": 1014.6,
+   "decision_tree": 1199.2,
+   "random_forest": 1182.6,
+   "knn": 1143.6
+  },
+  {
+   "actual": 710.6,
+   "linear_regression": 655.3,
+   "decision_tree": 710.3,
+   "random_forest": 708.7,
+   "knn": 717.1
+  },
+  {
+   "actual": 1511.2,
+   "linear_regression": 1197.7,
+   "decision_tree": 1476.8,
+   "random_forest": 1506.2,
+   "knn": 1524.1
+  },
+  {
+   "actual": 548.2,
+   "linear_regression": 768.2,
+   "decision_tree": 517.7,
+   "random_forest": 524.1,
+   "knn": 488.1
+  },
+  {
+   "actual": 1177.7,
+   "linear_regression": 543.3,
+   "decision_tree": 1162.7,
+   "random_forest": 1166.4,
+   "knn": 1193.6
+  },
+  {
+   "actual": 1766.0,
+   "linear_regression": 1239.2,
+   "decision_tree": 1850.8,
+   "random_forest": 1802.9,
+   "knn": 1797.1
+  },
+  {
+   "actual": 518.3,
+   "linear_regression": 885.2,
+   "decision_tree": 622.9,
+   "random_forest": 603.2,
+   "knn": 594.6
+  },
+  {
+   "actual": 288.5,
+   "linear_regression": 528.4,
+   "decision_tree": 337.6,
+   "random_forest": 337.9,
+   "knn": 319.0
+  },
+  {
+   "actual": 1013.7,
+   "linear_regression": 709.4,
+   "decision_tree": 905.3,
+   "random_forest": 930.7,
+   "knn": 966.0
+  },
+  {
+   "actual": 1277.6,
+   "linear_regression": 1155.9,
+   "decision_tree": 1219.2,
+   "random_forest": 1227.4,
+   "knn": 1261.3
+  },
+  {
+   "actual": 797.2,
+   "linear_regression": 619.6,
+   "decision_tree": 814.5,
+   "random_forest": 842.0,
+   "knn": 815.4
+  },
+  {
+   "actual": 765.6,
+   "linear_regression": 983.0,
+   "decision_tree": 597.5,
+   "random_forest": 649.8,
+   "knn": 740.1
+  },
+  {
+   "actual": 1006.0,
+   "linear_regression": 993.6,
+   "decision_tree": 1080.7,
+   "random_forest": 1071.1,
+   "knn": 1039.9
+  },
+  {
+   "actual": 704.7,
+   "linear_regression": 854.9,
+   "decision_tree": 629.2,
+   "random_forest": 642.3,
+   "knn": 625.1
+  },
+  {
+   "actual": 568.8,
+   "linear_regression": 802.0,
+   "decision_tree": 571.5,
+   "random_forest": 570.2,
+   "knn": 577.9
+  },
+  {
+   "actual": 1222.1,
+   "linear_regression": 1059.6,
+   "decision_tree": 1170.4,
+   "random_forest": 1141.2,
+   "knn": 1176.3
+  },
+  {
+   "actual": 634.7,
+   "linear_regression": 945.3,
+   "decision_tree": 933.7,
+   "random_forest": 871.7,
+   "knn": 644.5
+  },
+  {
+   "actual": 761.7,
+   "linear_regression": 649.2,
+   "decision_tree": 750.6,
+   "random_forest": 744.3,
+   "knn": 755.4
+  },
+  {
+   "actual": 429.2,
+   "linear_regression": 781.2,
+   "decision_tree": 524.9,
+   "random_forest": 494.9,
+   "knn": 491.2
+  },
+  {
+   "actual": 1094.1,
+   "linear_regression": 1063.5,
+   "decision_tree": 1096.5,
+   "random_forest": 1107.2,
+   "knn": 1062.7
+  },
+  {
+   "actual": 630.1,
+   "linear_regression": 807.7,
+   "decision_tree": 571.5,
+   "random_forest": 518.4,
+   "knn": 516.2
+  },
+  {
+   "actual": 1767.5,
+   "linear_regression": 1146.1,
+   "decision_tree": 1610.8,
+   "random_forest": 1606.3,
+   "knn": 1589.0
+  },
+  {
+   "actual": 1150.5,
+   "linear_regression": 656.4,
+   "decision_tree": 986.7,
+   "random_forest": 1030.1,
+   "knn": 1053.1
+  },
+  {
+   "actual": 752.6,
+   "linear_regression": 663.1,
+   "decision_tree": 750.6,
+   "random_forest": 748.9,
+   "knn": 751.8
+  },
+  {
+   "actual": 544.5,
+   "linear_regression": 828.5,
+   "decision_tree": 575.3,
+   "random_forest": 554.0,
+   "knn": 702.3
+  },
+  {
+   "actual": 1162.4,
+   "linear_regression": 1145.4,
+   "decision_tree": 1270.8,
+   "random_forest": 1266.5,
+   "knn": 1276.6
+  },
+  {
+   "actual": 979.4,
+   "linear_regression": 589.5,
+   "decision_tree": 958.8,
+   "random_forest": 947.9,
+   "knn": 920.0
+  },
+  {
+   "actual": 1884.6,
+   "linear_regression": 1133.8,
+   "decision_tree": 1909.6,
+   "random_forest": 1965.4,
+   "knn": 1737.3
+  },
+  {
+   "actual": 686.5,
+   "linear_regression": 785.5,
+   "decision_tree": 730.0,
+   "random_forest": 714.8,
+   "knn": 715.3
+  },
+  {
+   "actual": 672.6,
+   "linear_regression": 589.6,
+   "decision_tree": 741.8,
+   "random_forest": 743.3,
+   "knn": 710.5
+  },
+  {
+   "actual": 1210.8,
+   "linear_regression": 863.5,
+   "decision_tree": 659.0,
+   "random_forest": 694.3,
+   "knn": 626.4
+  },
+  {
+   "actual": 654.2,
+   "linear_regression": 881.5,
+   "decision_tree": 629.2,
+   "random_forest": 622.8,
+   "knn": 614.4
+  },
+  {
+   "actual": 1475.2,
+   "linear_regression": 1114.6,
+   "decision_tree": 1442.1,
+   "random_forest": 1476.4,
+   "knn": 1475.2
+  },
+  {
+   "actual": 575.6,
+   "linear_regression": 726.6,
+   "decision_tree": 571.5,
+   "random_forest": 631.2,
+   "knn": 615.0
+  },
+  {
+   "actual": 625.0,
+   "linear_regression": 824.1,
+   "decision_tree": 699.1,
+   "random_forest": 703.9,
+   "knn": 672.7
+  },
+  {
+   "actual": 654.2,
+   "linear_regression": 828.4,
+   "decision_tree": 678.5,
+   "random_forest": 675.8,
+   "knn": 643.8
+  },
+  {
+   "actual": 533.6,
+   "linear_regression": 710.9,
+   "decision_tree": 517.7,
+   "random_forest": 496.8,
+   "knn": 502.0
+  },
+  {
+   "actual": 1502.9,
+   "linear_regression": 1115.9,
+   "decision_tree": 1461.1,
+   "random_forest": 1446.3,
+   "knn": 1474.5
+  },
+  {
+   "actual": 753.9,
+   "linear_regression": 653.8,
+   "decision_tree": 791.0,
+   "random_forest": 790.5,
+   "knn": 780.3
+  },
+  {
+   "actual": 859.5,
+   "linear_regression": 602.2,
+   "decision_tree": 966.5,
+   "random_forest": 956.9,
+   "knn": 933.1
+  },
+  {
+   "actual": 648.3,
+   "linear_regression": 602.2,
+   "decision_tree": 689.0,
+   "random_forest": 700.4,
+   "knn": 716.3
+  },
+  {
+   "actual": 535.9,
+   "linear_regression": 833.8,
+   "decision_tree": 622.9,
+   "random_forest": 581.5,
+   "knn": 556.7
+  },
+  {
+   "actual": 687.7,
+   "linear_regression": 891.0,
+   "decision_tree": 622.9,
+   "random_forest": 626.5,
+   "knn": 647.0
+  },
+  {
+   "actual": 754.5,
+   "linear_regression": 786.8,
+   "decision_tree": 694.5,
+   "random_forest": 684.8,
+   "knn": 698.6
+  },
+  {
+   "actual": 567.4,
+   "linear_regression": 837.9,
+   "decision_tree": 571.5,
+   "random_forest": 574.6,
+   "knn": 563.1
+  },
+  {
+   "actual": 2017.6,
+   "linear_regression": 1200.2,
+   "decision_tree": 1909.6,
+   "random_forest": 1996.4,
+   "knn": 1903.2
+  },
+  {
+   "actual": 1357.8,
+   "linear_regression": 1047.1,
+   "decision_tree": 1373.0,
+   "random_forest": 1398.4,
+   "knn": 1425.0
+  },
+  {
+   "actual": 720.1,
+   "linear_regression": 964.5,
+   "decision_tree": 743.5,
+   "random_forest": 790.8,
+   "knn": 802.1
+  },
+  {
+   "actual": 933.3,
+   "linear_regression": 724.1,
+   "decision_tree": 898.1,
+   "random_forest": 925.1,
+   "knn": 922.3
+  },
+  {
+   "actual": 1405.4,
+   "linear_regression": 1097.3,
+   "decision_tree": 1307.0,
+   "random_forest": 1305.4,
+   "knn": 1307.3
+  },
+  {
+   "actual": 1089.5,
+   "linear_regression": 1037.1,
+   "decision_tree": 1025.0,
+   "random_forest": 1065.6,
+   "knn": 1070.6
+  },
+  {
+   "actual": 650.8,
+   "linear_regression": 984.5,
+   "decision_tree": 756.4,
+   "random_forest": 730.0,
+   "knn": 740.3
+  },
+  {
+   "actual": 1186.8,
+   "linear_regression": 537.5,
+   "decision_tree": 1162.7,
+   "random_forest": 1172.1,
+   "knn": 1163.9
+  },
+  {
+   "actual": 863.0,
+   "linear_regression": 626.2,
+   "decision_tree": 893.3,
+   "random_forest": 879.3,
+   "knn": 871.1
+  },
+  {
+   "actual": 1004.7,
+   "linear_regression": 1030.2,
+   "decision_tree": 987.6,
+   "random_forest": 999.0,
+   "knn": 1023.1
+  },
+  {
+   "actual": 625.9,
+   "linear_regression": 874.5,
+   "decision_tree": 629.2,
+   "random_forest": 642.6,
+   "knn": 635.4
+  },
+  {
+   "actual": 1503.7,
+   "linear_regression": 1191.3,
+   "decision_tree": 1404.4,
+   "random_forest": 1417.8,
+   "knn": 1444.9
+  },
+  {
+   "actual": 976.1,
+   "linear_regression": 1004.9,
+   "decision_tree": 979.6,
+   "random_forest": 978.6,
+   "knn": 985.2
+  },
+  {
+   "actual": 1075.7,
+   "linear_regression": 1070.8,
+   "decision_tree": 1126.4,
+   "random_forest": 1146.3,
+   "knn": 1141.8
+  },
+  {
+   "actual": 1176.8,
+   "linear_regression": 1042.2,
+   "decision_tree": 1137.1,
+   "random_forest": 1139.8,
+   "knn": 1144.9
+  },
+  {
+   "actual": 682.2,
+   "linear_regression": 994.7,
+   "decision_tree": 693.7,
+   "random_forest": 710.8,
+   "knn": 701.7
+  },
+  {
+   "actual": 469.9,
+   "linear_regression": 801.6,
+   "decision_tree": 575.3,
+   "random_forest": 530.2,
+   "knn": 531.6
+  },
+  {
+   "actual": 1088.0,
+   "linear_regression": 983.4,
+   "decision_tree": 1070.5,
+   "random_forest": 1056.6,
+   "knn": 1048.1
+  },
+  {
+   "actual": 714.6,
+   "linear_regression": 688.6,
+   "decision_tree": 710.3,
+   "random_forest": 693.0,
+   "knn": 685.6
+  },
+  {
+   "actual": 640.5,
+   "linear_regression": 919.4,
+   "decision_tree": 629.2,
+   "random_forest": 648.9,
+   "knn": 657.3
+  },
+  {
+   "actual": 397.9,
+   "linear_regression": 703.5,
+   "decision_tree": 465.0,
+   "random_forest": 480.0,
+   "knn": 489.7
+  },
+  {
+   "actual": 783.1,
+   "linear_regression": 658.3,
+   "decision_tree": 750.6,
+   "random_forest": 764.5,
+   "knn": 771.2
+  },
+  {
+   "actual": 963.4,
+   "linear_regression": 993.1,
+   "decision_tree": 873.8,
+   "random_forest": 889.2,
+   "knn": 868.1
+  },
+  {
+   "actual": 846.2,
+   "linear_regression": 775.8,
+   "decision_tree": 738.5,
+   "random_forest": 799.2,
+   "knn": 744.7
+  },
+  {
+   "actual": 884.0,
+   "linear_regression": 623.1,
+   "decision_tree": 893.3,
+   "random_forest": 874.5,
+   "knn": 885.7
+  },
+  {
+   "actual": 1023.9,
+   "linear_regression": 1028.2,
+   "decision_tree": 1016.5,
+   "random_forest": 1063.3,
+   "knn": 1061.0
+  },
+  {
+   "actual": 608.9,
+   "linear_regression": 766.9,
+   "decision_tree": 571.5,
+   "random_forest": 569.6,
+   "knn": 554.2
+  },
+  {
+   "actual": 690.0,
+   "linear_regression": 902.0,
+   "decision_tree": 622.9,
+   "random_forest": 645.5,
+   "knn": 635.3
+  },
+  {
+   "actual": 725.3,
+   "linear_regression": 870.7,
+   "decision_tree": 673.9,
+   "random_forest": 673.0,
+   "knn": 688.2
+  },
+  {
+   "actual": 525.8,
+   "linear_regression": 709.1,
+   "decision_tree": 520.1,
+   "random_forest": 533.9,
+   "knn": 583.5
+  },
+  {
+   "actual": 675.5,
+   "linear_regression": 907.4,
+   "decision_tree": 622.9,
+   "random_forest": 665.9,
+   "knn": 704.8
+  },
+  {
+   "actual": 518.6,
+   "linear_regression": 843.8,
+   "decision_tree": 548.1,
+   "random_forest": 551.9,
+   "knn": 602.1
+  },
+  {
+   "actual": 783.1,
+   "linear_regression": 927.8,
+   "decision_tree": 785.3,
+   "random_forest": 814.8,
+   "knn": 803.6
+  },
+  {
+   "actual": 390.7,
+   "linear_regression": 683.9,
+   "decision_tree": 428.2,
+   "random_forest": 423.5,
+   "knn": 423.6
+  },
+  {
+   "actual": 1276.8,
+   "linear_regression": 1154.9,
+   "decision_tree": 1323.7,
+   "random_forest": 1314.8,
+   "knn": 1306.0
+  },
+  {
+   "actual": 1160.0,
+   "linear_regression": 1048.0,
+   "decision_tree": 1063.9,
+   "random_forest": 1079.8,
+   "knn": 1085.1
+  },
+  {
+   "actual": 576.3,
+   "linear_regression": 901.8,
+   "decision_tree": 510.3,
+   "random_forest": 515.2,
+   "knn": 515.1
+  },
+  {
+   "actual": 575.2,
+   "linear_regression": 812.1,
+   "decision_tree": 576.6,
+   "random_forest": 570.1,
+   "knn": 587.4
+  },
+  {
+   "actual": 1350.6,
+   "linear_regression": 1106.0,
+   "decision_tree": 1384.3,
+   "random_forest": 1387.6,
+   "knn": 1400.5
+  },
+  {
+   "actual": 1515.0,
+   "linear_regression": 1134.4,
+   "decision_tree": 1532.8,
+   "random_forest": 1518.0,
+   "knn": 1507.6
+  },
+  {
+   "actual": 862.9,
+   "linear_regression": 1013.9,
+   "decision_tree": 932.9,
+   "random_forest": 943.8,
+   "knn": 915.0
+  },
+  {
+   "actual": 918.2,
+   "linear_regression": 1077.6,
+   "decision_tree": 950.4,
+   "random_forest": 969.7,
+   "knn": 986.6
+  },
+  {
+   "actual": 1098.5,
+   "linear_regression": 546.5,
+   "decision_tree": 1023.2,
+   "random_forest": 1019.2,
+   "knn": 1014.8
+  },
+  {
+   "actual": 1343.4,
+   "linear_regression": 1076.1,
+   "decision_tree": 1339.1,
+   "random_forest": 1343.1,
+   "knn": 1311.6
+  },
+  {
+   "actual": 2054.3,
+   "linear_regression": 1202.2,
+   "decision_tree": 2157.0,
+   "random_forest": 2157.6,
+   "knn": 1806.2
+  },
+  {
+   "actual": 961.0,
+   "linear_regression": 709.2,
+   "decision_tree": 951.7,
+   "random_forest": 935.4,
+   "knn": 941.1
+  },
+  {
+   "actual": 276.2,
+   "linear_regression": 443.4,
+   "decision_tree": 387.7,
+   "random_forest": 353.5,
+   "knn": 296.7
+  },
+  {
+   "actual": 1620.7,
+   "linear_regression": 1207.7,
+   "decision_tree": 1592.9,
+   "random_forest": 1592.1,
+   "knn": 1637.1
+  },
+  {
+   "actual": 1050.6,
+   "linear_regression": 548.5,
+   "decision_tree": 1077.9,
+   "random_forest": 1083.2,
+   "knn": 1067.5
+  },
+  {
+   "actual": 691.5,
+   "linear_regression": 824.8,
+   "decision_tree": 678.5,
+   "random_forest": 698.9,
+   "knn": 710.8
+  },
+  {
+   "actual": 1305.5,
+   "linear_regression": 972.0,
+   "decision_tree": 1373.0,
+   "random_forest": 1393.7,
+   "knn": 1317.4
+  },
+  {
+   "actual": 932.7,
+   "linear_regression": 998.3,
+   "decision_tree": 913.8,
+   "random_forest": 919.8,
+   "knn": 907.0
+  },
+  {
+   "actual": 613.1,
+   "linear_regression": 753.3,
+   "decision_tree": 571.5,
+   "random_forest": 584.9,
+   "knn": 626.9
+  },
+  {
+   "actual": 1115.2,
+   "linear_regression": 1141.3,
+   "decision_tree": 1256.1,
+   "random_forest": 1183.2,
+   "knn": 1166.9
+  },
+  {
+   "actual": 1937.3,
+   "linear_regression": 1170.1,
+   "decision_tree": 1876.2,
+   "random_forest": 1814.0,
+   "knn": 1787.4
+  },
+  {
+   "actual": 744.0,
+   "linear_regression": 921.3,
+   "decision_tree": 776.5,
+   "random_forest": 803.7,
+   "knn": 798.2
+  },
+  {
+   "actual": 860.7,
+   "linear_regression": 965.9,
+   "decision_tree": 843.5,
+   "random_forest": 848.5,
+   "knn": 819.6
+  },
+  {
+   "actual": 1223.0,
+   "linear_regression": 1150.2,
+   "decision_tree": 1256.1,
+   "random_forest": 1251.3,
+   "knn": 1253.8
+  },
+  {
+   "actual": 787.3,
+   "linear_regression": 637.7,
+   "decision_tree": 750.6,
+   "random_forest": 759.6,
+   "knn": 748.3
+  },
+  {
+   "actual": 667.4,
+   "linear_regression": 846.2,
+   "decision_tree": 678.5,
+   "random_forest": 682.7,
+   "knn": 685.2
+  },
+  {
+   "actual": 1221.2,
+   "linear_regression": 1057.7,
+   "decision_tree": 1220.1,
+   "random_forest": 1211.5,
+   "knn": 1232.2
+  },
+  {
+   "actual": 1840.7,
+   "linear_regression": 1189.9,
+   "decision_tree": 1876.2,
+   "random_forest": 1930.3,
+   "knn": 1939.4
+  },
+  {
+   "actual": 1002.7,
+   "linear_regression": 998.8,
+   "decision_tree": 963.6,
+   "random_forest": 943.7,
+   "knn": 960.3
+  },
+  {
+   "actual": 706.0,
+   "linear_regression": 951.4,
+   "decision_tree": 652.3,
+   "random_forest": 669.8,
+   "knn": 728.3
+  },
+  {
+   "actual": 681.8,
+   "linear_regression": 678.7,
+   "decision_tree": 640.3,
+   "random_forest": 636.9,
+   "knn": 645.3
+  },
+  {
+   "actual": 711.3,
+   "linear_regression": 672.7,
+   "decision_tree": 750.6,
+   "random_forest": 741.8,
+   "knn": 741.2
+  },
+  {
+   "actual": 1295.6,
+   "linear_regression": 1095.5,
+   "decision_tree": 1336.7,
+   "random_forest": 1326.3,
+   "knn": 1330.0
+  },
+  {
+   "actual": 656.4,
+   "linear_regression": 877.8,
+   "decision_tree": 622.9,
+   "random_forest": 617.8,
+   "knn": 607.7
+  },
+  {
+   "actual": 977.5,
+   "linear_regression": 1024.6,
+   "decision_tree": 976.7,
+   "random_forest": 955.4,
+   "knn": 967.2
+  },
+  {
+   "actual": 1108.2,
+   "linear_regression": 1023.6,
+   "decision_tree": 1017.6,
+   "random_forest": 1037.4,
+   "knn": 1035.6
+  },
+  {
+   "actual": 965.9,
+   "linear_regression": 1038.8,
+   "decision_tree": 1045.0,
+   "random_forest": 1030.4,
+   "knn": 1018.3
+  },
+  {
+   "actual": 1502.5,
+   "linear_regression": 1123.5,
+   "decision_tree": 1505.7,
+   "random_forest": 1483.4,
+   "knn": 1463.6
+  },
+  {
+   "actual": 851.9,
+   "linear_regression": 1019.9,
+   "decision_tree": 787.5,
+   "random_forest": 775.5,
+   "knn": 768.9
+  },
+  {
+   "actual": 603.7,
+   "linear_regression": 790.0,
+   "decision_tree": 524.9,
+   "random_forest": 540.8,
+   "knn": 540.5
+  },
+  {
+   "actual": 499.4,
+   "linear_regression": 887.2,
+   "decision_tree": 629.2,
+   "random_forest": 616.0,
+   "knn": 627.4
+  },
+  {
+   "actual": 762.6,
+   "linear_regression": 966.4,
+   "decision_tree": 843.5,
+   "random_forest": 842.7,
+   "knn": 827.1
+  },
+  {
+   "actual": 814.7,
+   "linear_regression": 756.1,
+   "decision_tree": 838.8,
+   "random_forest": 829.8,
+   "knn": 821.0
+  },
+  {
+   "actual": 1849.9,
+   "linear_regression": 1192.1,
+   "decision_tree": 1876.2,
+   "random_forest": 1838.6,
+   "knn": 1678.3
+  },
+  {
+   "actual": 1014.8,
+   "linear_regression": 1006.5,
+   "decision_tree": 962.8,
+   "random_forest": 996.3,
+   "knn": 1013.9
+  },
+  {
+   "actual": 830.9,
+   "linear_regression": 735.3,
+   "decision_tree": 833.6,
+   "random_forest": 824.6,
+   "knn": 823.3
+  },
+  {
+   "actual": 1135.9,
+   "linear_regression": 1050.9,
+   "decision_tree": 1090.9,
+   "random_forest": 1109.7,
+   "knn": 1120.2
+  },
+  {
+   "actual": 677.0,
+   "linear_regression": 911.6,
+   "decision_tree": 629.2,
+   "random_forest": 622.7,
+   "knn": 648.2
+  },
+  {
+   "actual": 547.2,
+   "linear_regression": 801.2,
+   "decision_tree": 571.5,
+   "random_forest": 551.8,
+   "knn": 553.2
+  },
+  {
+   "actual": 936.8,
+   "linear_regression": 805.6,
+   "decision_tree": 1109.5,
+   "random_forest": 1102.4,
+   "knn": 813.1
+  },
+  {
+   "actual": 647.8,
+   "linear_regression": 736.6,
+   "decision_tree": 571.5,
+   "random_forest": 568.2,
+   "knn": 569.6
+  },
+  {
+   "actual": 578.8,
+   "linear_regression": 844.1,
+   "decision_tree": 678.5,
+   "random_forest": 647.6,
+   "knn": 634.3
+  },
+  {
+   "actual": 1515.2,
+   "linear_regression": 1195.0,
+   "decision_tree": 1391.3,
+   "random_forest": 1426.2,
+   "knn": 1421.8
+  },
+  {
+   "actual": 1006.8,
+   "linear_regression": 576.3,
+   "decision_tree": 1048.0,
+   "random_forest": 1046.1,
+   "knn": 1044.5
+  },
+  {
+   "actual": 907.8,
+   "linear_regression": 536.3,
+   "decision_tree": 861.0,
+   "random_forest": 905.9,
+   "knn": 871.3
+  },
+  {
+   "actual": 1384.7,
+   "linear_regression": 1179.9,
+   "decision_tree": 1364.6,
+   "random_forest": 1383.7,
+   "knn": 1383.1
+  },
+  {
+   "actual": 300.7,
+   "linear_regression": 565.0,
+   "decision_tree": 294.2,
+   "random_forest": 317.9,
+   "knn": 323.8
+  },
+  {
+   "actual": 582.1,
+   "linear_regression": 841.8,
+   "decision_tree": 622.9,
+   "random_forest": 604.6,
+   "knn": 621.9
+  },
+  {
+   "actual": 568.8,
+   "linear_regression": 904.6,
+   "decision_tree": 673.9,
+   "random_forest": 636.6,
+   "knn": 652.9
+  },
+  {
+   "actual": 1288.5,
+   "linear_regression": 1071.0,
+   "decision_tree": 1207.7,
+   "random_forest": 1206.6,
+   "knn": 1209.8
+  },
+  {
+   "actual": 1088.0,
+   "linear_regression": 861.0,
+   "decision_tree": 710.5,
+   "random_forest": 680.8,
+   "knn": 857.6
+  },
+  {
+   "actual": 664.0,
+   "linear_regression": 827.3,
+   "decision_tree": 678.5,
+   "random_forest": 676.1,
+   "knn": 660.4
+  },
+  {
+   "actual": 1072.8,
+   "linear_regression": 1042.3,
+   "decision_tree": 1067.5,
+   "random_forest": 1091.7,
+   "knn": 1088.9
+  },
+  {
+   "actual": 393.7,
+   "linear_regression": 423.8,
+   "decision_tree": 452.7,
+   "random_forest": 440.1,
+   "knn": 464.9
+  },
+  {
+   "actual": 984.9,
+   "linear_regression": 593.3,
+   "decision_tree": 1001.8,
+   "random_forest": 982.2,
+   "knn": 993.1
+  },
+  {
+   "actual": 888.1,
+   "linear_regression": 708.2,
+   "decision_tree": 779.3,
+   "random_forest": 820.9,
+   "knn": 823.7
+  },
+  {
+   "actual": 519.8,
+   "linear_regression": 588.1,
+   "decision_tree": 435.4,
+   "random_forest": 439.0,
+   "knn": 410.8
+  },
+  {
+   "actual": 684.6,
+   "linear_regression": 968.0,
+   "decision_tree": 693.7,
+   "random_forest": 698.9,
+   "knn": 716.1
+  },
+  {
+   "actual": 803.0,
+   "linear_regression": 606.4,
+   "decision_tree": 873.7,
+   "random_forest": 873.0,
+   "knn": 814.3
+  },
+  {
+   "actual": 636.1,
+   "linear_regression": 702.5,
+   "decision_tree": 635.0,
+   "random_forest": 657.7,
+   "knn": 658.0
+  },
+  {
+   "actual": 620.4,
+   "linear_regression": 813.0,
+   "decision_tree": 730.0,
+   "random_forest": 726.5,
+   "knn": 730.7
+  },
+  {
+   "actual": 713.8,
+   "linear_regression": 881.8,
+   "decision_tree": 629.2,
+   "random_forest": 640.3,
+   "knn": 642.3
+  },
+  {
+   "actual": 718.4,
+   "linear_regression": 864.6,
+   "decision_tree": 659.0,
+   "random_forest": 632.6,
+   "knn": 621.1
+  },
+  {
+   "actual": 1465.2,
+   "linear_regression": 875.0,
+   "decision_tree": 728.0,
+   "random_forest": 793.0,
+   "knn": 620.2
+  },
+  {
+   "actual": 1125.5,
+   "linear_regression": 678.1,
+   "decision_tree": 1045.5,
+   "random_forest": 1054.2,
+   "knn": 1068.6
+  },
+  {
+   "actual": 1304.4,
+   "linear_regression": 1101.4,
+   "decision_tree": 1336.7,
+   "random_forest": 1357.5,
+   "knn": 1334.5
+  },
+  {
+   "actual": 780.7,
+   "linear_regression": 676.4,
+   "decision_tree": 710.3,
+   "random_forest": 698.3,
+   "knn": 727.6
+  },
+  {
+   "actual": 616.3,
+   "linear_regression": 781.0,
+   "decision_tree": 571.5,
+   "random_forest": 569.5,
+   "knn": 569.2
+  },
+  {
+   "actual": 875.8,
+   "linear_regression": 863.4,
+   "decision_tree": 659.0,
+   "random_forest": 692.1,
+   "knn": 626.8
+  },
+  {
+   "actual": 748.6,
+   "linear_regression": 682.0,
+   "decision_tree": 710.3,
+   "random_forest": 717.3,
+   "knn": 727.8
+  },
+  {
+   "actual": 527.8,
+   "linear_regression": 781.2,
+   "decision_tree": 571.5,
+   "random_forest": 552.2,
+   "knn": 546.4
+  },
+  {
+   "actual": 1300.2,
+   "linear_regression": 1089.7,
+   "decision_tree": 1293.3,
+   "random_forest": 1346.8,
+   "knn": 1297.9
+  },
+  {
+   "actual": 899.4,
+   "linear_regression": 1034.7,
+   "decision_tree": 871.2,
+   "random_forest": 858.2,
+   "knn": 887.3
+  },
+  {
+   "actual": 425.5,
+   "linear_regression": 615.7,
+   "decision_tree": 344.4,
+   "random_forest": 364.2,
+   "knn": 360.1
+  },
+  {
+   "actual": 853.7,
+   "linear_regression": 614.9,
+   "decision_tree": 930.1,
+   "random_forest": 913.1,
+   "knn": 916.6
+  },
+  {
+   "actual": 629.2,
+   "linear_regression": 841.4,
+   "decision_tree": 571.5,
+   "random_forest": 555.3,
+   "knn": 626.9
+  },
+  {
+   "actual": 641.0,
+   "linear_regression": 698.8,
+   "decision_tree": 585.5,
+   "random_forest": 614.6,
+   "knn": 624.1
+  },
+  {
+   "actual": 632.5,
+   "linear_regression": 737.9,
+   "decision_tree": 571.5,
+   "random_forest": 570.1,
+   "knn": 573.6
+  },
+  {
+   "actual": 1337.4,
+   "linear_regression": 1047.3,
+   "decision_tree": 1384.3,
+   "random_forest": 1373.2,
+   "knn": 1320.6
+  },
+  {
+   "actual": 780.5,
+   "linear_regression": 967.6,
+   "decision_tree": 726.4,
+   "random_forest": 744.1,
+   "knn": 754.9
+  },
+  {
+   "actual": 1203.4,
+   "linear_regression": 1068.3,
+   "decision_tree": 1280.2,
+   "random_forest": 1276.1,
+   "knn": 1250.9
+  },
+  {
+   "actual": 676.1,
+   "linear_regression": 562.4,
+   "decision_tree": 842.2,
+   "random_forest": 827.3,
+   "knn": 815.5
+  },
+  {
+   "actual": 1558.7,
+   "linear_regression": 1121.9,
+   "decision_tree": 1559.6,
+   "random_forest": 1552.2,
+   "knn": 1562.4
+  },
+  {
+   "actual": 1156.5,
+   "linear_regression": 1068.6,
+   "decision_tree": 1240.6,
+   "random_forest": 1232.0,
+   "knn": 1258.8
+  },
+  {
+   "actual": 532.3,
+   "linear_regression": 812.6,
+   "decision_tree": 575.3,
+   "random_forest": 534.7,
+   "knn": 525.8
+  },
+  {
+   "actual": 548.1,
+   "linear_regression": 862.2,
+   "decision_tree": 571.5,
+   "random_forest": 568.8,
+   "knn": 624.9
+  },
+  {
+   "actual": 640.4,
+   "linear_regression": 919.4,
+   "decision_tree": 673.9,
+   "random_forest": 659.7,
+   "knn": 691.3
+  },
+  {
+   "actual": 959.2,
+   "linear_regression": 1009.6,
+   "decision_tree": 955.9,
+   "random_forest": 949.4,
+   "knn": 954.5
+  },
+  {
+   "actual": 970.1,
+   "linear_regression": 1003.9,
+   "decision_tree": 979.6,
+   "random_forest": 963.4,
+   "knn": 975.9
+  },
+  {
+   "actual": 625.3,
+   "linear_regression": 734.6,
+   "decision_tree": 571.5,
+   "random_forest": 619.5,
+   "knn": 609.6
+  },
+  {
+   "actual": 858.8,
+   "linear_regression": 989.1,
+   "decision_tree": 842.7,
+   "random_forest": 813.6,
+   "knn": 836.8
+  },
+  {
+   "actual": 1116.4,
+   "linear_regression": 1099.8,
+   "decision_tree": 1062.5,
+   "random_forest": 1041.4,
+   "knn": 1089.6
+  },
+  {
+   "actual": 607.0,
+   "linear_regression": 728.9,
+   "decision_tree": 571.5,
+   "random_forest": 600.5,
+   "knn": 606.9
+  },
+  {
+   "actual": 648.5,
+   "linear_regression": 737.5,
+   "decision_tree": 571.5,
+   "random_forest": 573.7,
+   "knn": 610.3
+  },
+  {
+   "actual": 396.0,
+   "linear_regression": 740.2,
+   "decision_tree": 463.9,
+   "random_forest": 469.7,
+   "knn": 460.2
+  },
+  {
+   "actual": 925.1,
+   "linear_regression": 602.6,
+   "decision_tree": 890.4,
+   "random_forest": 943.5,
+   "knn": 934.4
+  },
+  {
+   "actual": 1066.7,
+   "linear_regression": 560.2,
+   "decision_tree": 1032.8,
+   "random_forest": 1031.2,
+   "knn": 1066.7
+  },
+  {
+   "actual": 810.3,
+   "linear_regression": 677.5,
+   "decision_tree": 710.3,
+   "random_forest": 712.6,
+   "knn": 706.3
+  },
+  {
+   "actual": 1030.4,
+   "linear_regression": 589.6,
+   "decision_tree": 1003.3,
+   "random_forest": 994.8,
+   "knn": 989.4
+  },
+  {
+   "actual": 1692.5,
+   "linear_regression": 1165.2,
+   "decision_tree": 1613.1,
+   "random_forest": 1625.1,
+   "knn": 1495.2
+  },
+  {
+   "actual": 602.8,
+   "linear_regression": 746.4,
+   "decision_tree": 571.5,
+   "random_forest": 593.5,
+   "knn": 596.9
+  },
+  {
+   "actual": 590.2,
+   "linear_regression": 715.9,
+   "decision_tree": 633.2,
+   "random_forest": 643.1,
+   "knn": 667.0
+  },
+  {
+   "actual": 937.8,
+   "linear_regression": 999.5,
+   "decision_tree": 955.9,
+   "random_forest": 942.8,
+   "knn": 946.8
+  },
+  {
+   "actual": 1108.2,
+   "linear_regression": 1055.2,
+   "decision_tree": 1134.4,
+   "random_forest": 1123.6,
+   "knn": 1111.2
+  },
+  {
+   "actual": 608.8,
+   "linear_regression": 853.4,
+   "decision_tree": 624.0,
+   "random_forest": 623.8,
+   "knn": 613.0
+  },
+  {
+   "actual": 1051.8,
+   "linear_regression": 591.3,
+   "decision_tree": 987.9,
+   "random_forest": 991.0,
+   "knn": 989.0
+  },
+  {
+   "actual": 969.8,
+   "linear_regression": 1005.1,
+   "decision_tree": 955.9,
+   "random_forest": 961.5,
+   "knn": 1010.4
+  },
+  {
+   "actual": 1133.3,
+   "linear_regression": 1055.3,
+   "decision_tree": 1170.4,
+   "random_forest": 1144.7,
+   "knn": 1154.6
+  },
+  {
+   "actual": 1380.0,
+   "linear_regression": 1120.6,
+   "decision_tree": 1368.8,
+   "random_forest": 1381.0,
+   "knn": 1334.4
+  },
+  {
+   "actual": 1710.1,
+   "linear_regression": 1229.1,
+   "decision_tree": 1607.0,
+   "random_forest": 1646.9,
+   "knn": 1693.0
+  },
+  {
+   "actual": 726.9,
+   "linear_regression": 676.5,
+   "decision_tree": 688.4,
+   "random_forest": 681.7,
+   "knn": 705.7
+  },
+  {
+   "actual": 887.9,
+   "linear_regression": 1032.7,
+   "decision_tree": 823.5,
+   "random_forest": 830.6,
+   "knn": 860.8
+  },
+  {
+   "actual": 1018.5,
+   "linear_regression": 701.4,
+   "decision_tree": 941.0,
+   "random_forest": 963.3,
+   "knn": 981.9
+  },
+  {
+   "actual": 1325.8,
+   "linear_regression": 1100.6,
+   "decision_tree": 1326.5,
+   "random_forest": 1316.5,
+   "knn": 1305.2
+  },
+  {
+   "actual": 614.5,
+   "linear_regression": 661.4,
+   "decision_tree": 517.7,
+   "random_forest": 566.4,
+   "knn": 573.3
+  },
+  {
+   "actual": 946.9,
+   "linear_regression": 725.5,
+   "decision_tree": 898.1,
+   "random_forest": 910.4,
+   "knn": 897.5
+  },
+  {
+   "actual": 478.2,
+   "linear_regression": 721.0,
+   "decision_tree": 571.5,
+   "random_forest": 590.5,
+   "knn": 589.3
+  },
+  {
+   "actual": 910.0,
+   "linear_regression": 615.9,
+   "decision_tree": 930.1,
+   "random_forest": 922.1,
+   "knn": 913.4
+  },
+  {
+   "actual": 660.1,
+   "linear_regression": 770.1,
+   "decision_tree": 571.5,
+   "random_forest": 577.4,
+   "knn": 611.9
+  },
+  {
+   "actual": 333.5,
+   "linear_regression": 737.0,
+   "decision_tree": 391.4,
+   "random_forest": 376.9,
+   "knn": 405.3
+  },
+  {
+   "actual": 688.4,
+   "linear_regression": 588.5,
+   "decision_tree": 689.3,
+   "random_forest": 736.4,
+   "knn": 722.8
+  },
+  {
+   "actual": 799.9,
+   "linear_regression": 945.1,
+   "decision_tree": 743.5,
+   "random_forest": 713.2,
+   "knn": 700.9
+  },
+  {
+   "actual": 945.1,
+   "linear_regression": 1030.5,
+   "decision_tree": 968.3,
+   "random_forest": 975.6,
+   "knn": 997.4
+  },
+  {
+   "actual": 1171.6,
+   "linear_regression": 1131.7,
+   "decision_tree": 1131.6,
+   "random_forest": 1160.9,
+   "knn": 1169.7
+  },
+  {
+   "actual": 1190.7,
+   "linear_regression": 1056.8,
+   "decision_tree": 1170.4,
+   "random_forest": 1143.6,
+   "knn": 1155.8
+  },
+  {
+   "actual": 1586.5,
+   "linear_regression": 1145.2,
+   "decision_tree": 1610.8,
+   "random_forest": 1607.6,
+   "knn": 1605.8
+  },
+  {
+   "actual": 843.6,
+   "linear_regression": 641.6,
+   "decision_tree": 791.0,
+   "random_forest": 811.2,
+   "knn": 820.8
+  },
+  {
+   "actual": 574.1,
+   "linear_regression": 850.8,
+   "decision_tree": 575.3,
+   "random_forest": 582.7,
+   "knn": 650.8
+  },
+  {
+   "actual": 1039.8,
+   "linear_regression": 1019.1,
+   "decision_tree": 1033.8,
+   "random_forest": 1041.7,
+   "knn": 1030.1
+  },
+  {
+   "actual": 891.2,
+   "linear_regression": 1001.1,
+   "decision_tree": 913.8,
+   "random_forest": 929.3,
+   "knn": 932.4
+  },
+  {
+   "actual": 567.9,
+   "linear_regression": 883.6,
+   "decision_tree": 575.3,
+   "random_forest": 567.5,
+   "knn": 612.4
+  }
+ ],
+ "residual_histograms": {
+  "linear_regression": [
+   {
+    "mid": -580.0,
+    "count": 0
+   },
+   {
+    "mid": -540.0,
+    "count": 0
+   },
+   {
+    "mid": -500.0,
+    "count": 2
+   },
+   {
+    "mid": -460.0,
+    "count": 3
+   },
+   {
+    "mid": -420.0,
+    "count": 7
+   },
+   {
+    "mid": -380.0,
+    "count": 48
+   },
+   {
+    "mid": -340.0,
+    "count": 95
+   },
+   {
+    "mid": -300.0,
+    "count": 226
+   },
+   {
+    "mid": -260.0,
+    "count": 326
+   },
+   {
+    "mid": -220.0,
+    "count": 296
+   },
+   {
+    "mid": -180.0,
+    "count": 284
+   },
+   {
+    "mid": -140.0,
+    "count": 233
+   },
+   {
+    "mid": -100.0,
+    "count": 253
+   },
+   {
+    "mid": -60.0,
+    "count": 198
+   },
+   {
+    "mid": -20.0,
+    "count": 199
+   },
+   {
+    "mid": 20.0,
+    "count": 202
+   },
+   {
+    "mid": 60.0,
+    "count": 192
+   },
+   {
+    "mid": 100.0,
+    "count": 177
+   },
+   {
+    "mid": 140.0,
+    "count": 180
+   },
+   {
+    "mid": 180.0,
+    "count": 156
+   },
+   {
+    "mid": 220.0,
+    "count": 164
+   },
+   {
+    "mid": 260.0,
+    "count": 130
+   },
+   {
+    "mid": 300.0,
+    "count": 110
+   },
+   {
+    "mid": 340.0,
+    "count": 88
+   },
+   {
+    "mid": 380.0,
+    "count": 77
+   },
+   {
+    "mid": 420.0,
+    "count": 57
+   },
+   {
+    "mid": 460.0,
+    "count": 50
+   },
+   {
+    "mid": 500.0,
+    "count": 49
+   },
+   {
+    "mid": 540.0,
+    "count": 41
+   },
+   {
+    "mid": 580.0,
+    "count": 32
+   }
+  ],
+  "decision_tree": [
+   {
+    "mid": -580.0,
+    "count": 0
+   },
+   {
+    "mid": -540.0,
+    "count": 2
+   },
+   {
+    "mid": -500.0,
+    "count": 0
+   },
+   {
+    "mid": -460.0,
+    "count": 2
+   },
+   {
+    "mid": -420.0,
+    "count": 1
+   },
+   {
+    "mid": -380.0,
+    "count": 3
+   },
+   {
+    "mid": -340.0,
+    "count": 6
+   },
+   {
+    "mid": -300.0,
+    "count": 7
+   },
+   {
+    "mid": -260.0,
+    "count": 1
+   },
+   {
+    "mid": -220.0,
+    "count": 13
+   },
+   {
+    "mid": -180.0,
+    "count": 32
+   },
+   {
+    "mid": -140.0,
+    "count": 68
+   },
+   {
+    "mid": -100.0,
+    "count": 227
+   },
+   {
+    "mid": -60.0,
+    "count": 576
+   },
+   {
+    "mid": -20.0,
+    "count": 964
+   },
+   {
+    "mid": 20.0,
+    "count": 1005
+   },
+   {
+    "mid": 60.0,
+    "count": 631
+   },
+   {
+    "mid": 100.0,
+    "count": 273
+   },
+   {
+    "mid": 140.0,
+    "count": 96
+   },
+   {
+    "mid": 180.0,
+    "count": 23
+   },
+   {
+    "mid": 220.0,
+    "count": 2
+   },
+   {
+    "mid": 260.0,
+    "count": 6
+   },
+   {
+    "mid": 300.0,
+    "count": 0
+   },
+   {
+    "mid": 340.0,
+    "count": 4
+   },
+   {
+    "mid": 380.0,
+    "count": 1
+   },
+   {
+    "mid": 420.0,
+    "count": 1
+   },
+   {
+    "mid": 460.0,
+    "count": 1
+   },
+   {
+    "mid": 500.0,
+    "count": 0
+   },
+   {
+    "mid": 540.0,
+    "count": 2
+   },
+   {
+    "mid": 580.0,
+    "count": 2
+   }
+  ],
+  "random_forest": [
+   {
+    "mid": -580.0,
+    "count": 1
+   },
+   {
+    "mid": -540.0,
+    "count": 0
+   },
+   {
+    "mid": -500.0,
+    "count": 0
+   },
+   {
+    "mid": -460.0,
+    "count": 0
+   },
+   {
+    "mid": -420.0,
+    "count": 1
+   },
+   {
+    "mid": -380.0,
+    "count": 2
+   },
+   {
+    "mid": -340.0,
+    "count": 3
+   },
+   {
+    "mid": -300.0,
+    "count": 5
+   },
+   {
+    "mid": -260.0,
+    "count": 6
+   },
+   {
+    "mid": -220.0,
+    "count": 11
+   },
+   {
+    "mid": -180.0,
+    "count": 19
+   },
+   {
+    "mid": -140.0,
+    "count": 49
+   },
+   {
+    "mid": -100.0,
+    "count": 186
+   },
+   {
+    "mid": -60.0,
+    "count": 596
+   },
+   {
+    "mid": -20.0,
+    "count": 1048
+   },
+   {
+    "mid": 20.0,
+    "count": 1073
+   },
+   {
+    "mid": 60.0,
+    "count": 615
+   },
+   {
+    "mid": 100.0,
+    "count": 249
+   },
+   {
+    "mid": 140.0,
+    "count": 56
+   },
+   {
+    "mid": 180.0,
+    "count": 15
+   },
+   {
+    "mid": 220.0,
+    "count": 3
+   },
+   {
+    "mid": 260.0,
+    "count": 1
+   },
+   {
+    "mid": 300.0,
+    "count": 2
+   },
+   {
+    "mid": 340.0,
+    "count": 0
+   },
+   {
+    "mid": 380.0,
+    "count": 2
+   },
+   {
+    "mid": 420.0,
+    "count": 2
+   },
+   {
+    "mid": 460.0,
+    "count": 2
+   },
+   {
+    "mid": 500.0,
+    "count": 2
+   },
+   {
+    "mid": 540.0,
+    "count": 0
+   },
+   {
+    "mid": 580.0,
+    "count": 0
+   }
+  ],
+  "knn": [
+   {
+    "mid": -580.0,
+    "count": 0
+   },
+   {
+    "mid": -540.0,
+    "count": 0
+   },
+   {
+    "mid": -500.0,
+    "count": 1
+   },
+   {
+    "mid": -460.0,
+    "count": 1
+   },
+   {
+    "mid": -420.0,
+    "count": 1
+   },
+   {
+    "mid": -380.0,
+    "count": 0
+   },
+   {
+    "mid": -340.0,
+    "count": 3
+   },
+   {
+    "mid": -300.0,
+    "count": 6
+   },
+   {
+    "mid": -260.0,
+    "count": 8
+   },
+   {
+    "mid": -220.0,
+    "count": 13
+   },
+   {
+    "mid": -180.0,
+    "count": 29
+   },
+   {
+    "mid": -140.0,
+    "count": 72
+   },
+   {
+    "mid": -100.0,
+    "count": 222
+   },
+   {
+    "mid": -60.0,
+    "count": 596
+   },
+   {
+    "mid": -20.0,
+    "count": 1012
+   },
+   {
+    "mid": 20.0,
+    "count": 977
+   },
+   {
+    "mid": 60.0,
+    "count": 614
+   },
+   {
+    "mid": 100.0,
+    "count": 247
+   },
+   {
+    "mid": 140.0,
+    "count": 70
+   },
+   {
+    "mid": 180.0,
+    "count": 27
+   },
+   {
+    "mid": 220.0,
+    "count": 8
+   },
+   {
+    "mid": 260.0,
+    "count": 14
+   },
+   {
+    "mid": 300.0,
+    "count": 8
+   },
+   {
+    "mid": 340.0,
+    "count": 1
+   },
+   {
+    "mid": 380.0,
+    "count": 6
+   },
+   {
+    "mid": 420.0,
+    "count": 2
+   },
+   {
+    "mid": 460.0,
+    "count": 2
+   },
+   {
+    "mid": 500.0,
+    "count": 0
+   },
+   {
+    "mid": 540.0,
+    "count": 1
+   },
+   {
+    "mid": 580.0,
+    "count": 4
+   }
+  ]
+ },
+ "insights": {
+  "linear_regression": {
+   "intercept": 857.806,
+   "coefficients": [
+    {
+     "feature": "Temperature",
+     "raw_feature": "Temperature",
+     "coef_scaled": -180.673,
+     "per_unit": -16.548,
+     "unit_note": "per +1 unit of Temperature"
+    },
+    {
+     "feature": "Humidity",
+     "raw_feature": "Humidity",
+     "coef_scaled": -12.887,
+     "per_unit": -0.983,
+     "unit_note": "per +1 unit of Humidity"
+    },
+    {
+     "feature": "Is_Weekend",
+     "raw_feature": "Is_Weekend",
+     "coef_scaled": 86.638,
+     "per_unit": 86.638,
+     "unit_note": "when Is_Weekend = 1"
+    },
+    {
+     "feature": "Rainfall_Intensity_Light",
+     "raw_feature": "Rainfall_Intensity",
+     "coef_scaled": -16.706,
+     "per_unit": -16.706,
+     "unit_note": "vs 'None' baseline"
+    },
+    {
+     "feature": "Rainfall_Intensity_Moderate",
+     "raw_feature": "Rainfall_Intensity",
+     "coef_scaled": -62.937,
+     "per_unit": -62.937,
+     "unit_note": "vs 'None' baseline"
+    },
+    {
+     "feature": "Rainfall_Intensity_Heavy",
+     "raw_feature": "Rainfall_Intensity",
+     "coef_scaled": -139.875,
+     "per_unit": -139.875,
+     "unit_note": "vs 'None' baseline"
+    },
+    {
+     "feature": "Rainfall_Intensity_Extreme",
+     "raw_feature": "Rainfall_Intensity",
+     "coef_scaled": -261.748,
+     "per_unit": -261.748,
+     "unit_note": "vs 'None' baseline"
+    }
+   ]
+  },
+  "decision_tree": {
+   "depth": 12,
+   "leaves": 635,
+   "root": {
+    "samples": 15818,
+    "value": 859.1,
+    "feature": "Temperature",
+    "kind": "threshold",
+    "threshold": 7.27,
+    "left_label": "Temperature ≤ 7.3",
+    "right_label": "Temperature > 7.3",
+    "left": {
+     "samples": 3507,
+     "value": 1304.6,
+     "feature": "Temperature",
+     "kind": "threshold",
+     "threshold": 2.89,
+     "left_label": "Temperature ≤ 2.9",
+     "right_label": "Temperature > 2.9",
+     "left": {
+      "samples": 1233,
+      "value": 1549.6,
+      "feature": "Temperature",
+      "kind": "threshold",
+      "threshold": -0.2,
+      "left_label": "Temperature ≤ -0.2",
+      "right_label": "Temperature > -0.2",
+      "left": {
+       "samples": 291,
+       "value": 1787.0,
+       "leaf": true,
+       "truncated": 1.0
+      },
+      "right": {
+       "samples": 942,
+       "value": 1476.2,
+       "leaf": true,
+       "truncated": 1.0
+      }
+     },
+     "right": {
+      "samples": 2274,
+      "value": 1171.8,
+      "feature": "Temperature",
+      "kind": "threshold",
+      "threshold": 4.94,
+      "left_label": "Temperature ≤ 4.9",
+      "right_label": "Temperature > 4.9",
+      "left": {
+       "samples": 1046,
+       "value": 1259.9,
+       "leaf": true,
+       "truncated": 1.0
+      },
+      "right": {
+       "samples": 1228,
+       "value": 1096.8,
+       "leaf": true,
+       "truncated": 1.0
+      }
+     }
+    },
+    "right": {
+     "samples": 12311,
+     "value": 732.2,
+     "feature": "Temperature",
+     "kind": "threshold",
+     "threshold": 32.64,
+     "left_label": "Temperature ≤ 32.6",
+     "right_label": "Temperature > 32.6",
+     "left": {
+      "samples": 10827,
+      "value": 698.0,
+      "feature": "Temperature",
+      "kind": "threshold",
+      "threshold": 11.48,
+      "left_label": "Temperature ≤ 11.5",
+      "right_label": "Temperature > 11.5",
+      "left": {
+       "samples": 1913,
+       "value": 900.7,
+       "leaf": true,
+       "truncated": 1.0
+      },
+      "right": {
+       "samples": 8914,
+       "value": 654.5,
+       "leaf": true,
+       "truncated": 1.0
+      }
+     },
+     "right": {
+      "samples": 1484,
+      "value": 981.2,
+      "feature": "Temperature",
+      "kind": "threshold",
+      "threshold": 35.26,
+      "left_label": "Temperature ≤ 35.3",
+      "right_label": "Temperature > 35.3",
+      "left": {
+       "samples": 984,
+       "value": 914.9,
+       "leaf": true,
+       "truncated": 1.0
+      },
+      "right": {
+       "samples": 500,
+       "value": 1111.8,
+       "leaf": true,
+       "truncated": 1.0
+      }
+     }
+    }
+   }
+  },
+  "random_forest": {
+   "n_estimators": 150,
+   "mean_depth": 16.0,
+   "mean_leaves": 1218.0,
+   "impurity_importance": [
+    {
+     "feature": "Temperature",
+     "importance": 0.9317
+    },
+    {
+     "feature": "Humidity",
+     "importance": 0.0324
+    },
+    {
+     "feature": "Rainfall_Intensity",
+     "importance": 0.0224
+    },
+    {
+     "feature": "Is_Weekend",
+     "importance": 0.0135
+    }
+   ]
+  },
+  "knn": {
+   "n_neighbors": 10,
+   "weights": "distance",
+   "training_points": 15818
+  },
+  "depth_curve": [
+   {
+    "depth": 1,
+    "train_r2": 0.5887,
+    "cv_r2": 0.5875
+   },
+   {
+    "depth": 2,
+    "train_r2": 0.7335,
+    "cv_r2": 0.7319
+   },
+   {
+    "depth": 3,
+    "train_r2": 0.8274,
+    "cv_r2": 0.8249
+   },
+   {
+    "depth": 4,
+    "train_r2": 0.8635,
+    "cv_r2": 0.8595
+   },
+   {
+    "depth": 5,
+    "train_r2": 0.8839,
+    "cv_r2": 0.8779
+   },
+   {
+    "depth": 6,
+    "train_r2": 0.9055,
+    "cv_r2": 0.8981
+   },
+   {
+    "depth": 7,
+    "train_r2": 0.9237,
+    "cv_r2": 0.9133
+   },
+   {
+    "depth": 8,
+    "train_r2": 0.9362,
+    "cv_r2": 0.9234
+   },
+   {
+    "depth": 9,
+    "train_r2": 0.9465,
+    "cv_r2": 0.9305
+   },
+   {
+    "depth": 10,
+    "train_r2": 0.9545,
+    "cv_r2": 0.9324
+   },
+   {
+    "depth": 11,
+    "train_r2": 0.9616,
+    "cv_r2": 0.9326
+   },
+   {
+    "depth": 12,
+    "train_r2": 0.9681,
+    "cv_r2": 0.9308
+   },
+   {
+    "depth": 13,
+    "train_r2": 0.9735,
+    "cv_r2": 0.9261
+   },
+   {
+    "depth": 14,
+    "train_r2": 0.9777,
+    "cv_r2": 0.9246
+   },
+   {
+    "depth": 15,
+    "train_r2": 0.9816,
+    "cv_r2": 0.9188
+   },
+   {
+    "depth": 16,
+    "train_r2": 0.9849,
+    "cv_r2": 0.9164
+   },
+   {
+    "depth": 17,
+    "train_r2": 0.9879,
+    "cv_r2": 0.9137
+   },
+   {
+    "depth": 18,
+    "train_r2": 0.9905,
+    "cv_r2": 0.9096
+   }
+  ],
+  "scaling_experiment": {
+   "params": {
+    "n_neighbors": 10,
+    "weights": "distance"
+   },
+   "scaled": {
+    "cv_r2": 0.9212,
+    "cv_rmse": 86.992
+   },
+   "unscaled": {
+    "cv_r2": 0.9161,
+    "cv_rmse": 89.739
+   },
+   "feature_spread": [
+    {
+     "feature": "Temperature",
+     "std": 11.03,
+     "range": [
+      -5.0,
+      41.33
+     ]
+    },
+    {
+     "feature": "Humidity",
+     "std": 13.25,
+     "range": [
+      20.0,
+      100.0
+     ]
+    },
+    {
+     "feature": "Is_Weekend",
+     "std": 0.45,
+     "range": [
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  "permutation_importance": {
+   "linear_regression": [
+    {
+     "feature": "Temperature",
+     "rmse_increase": 110.42,
+     "std": 2.33
+    },
+    {
+     "feature": "Rainfall_Intensity",
+     "rmse_increase": 7.59,
+     "std": 0.55
+    },
+    {
+     "feature": "Is_Weekend",
+     "rmse_increase": 4.94,
+     "std": 0.44
+    },
+    {
+     "feature": "Humidity",
+     "rmse_increase": 0.76,
+     "std": 0.11
+    }
+   ],
+   "decision_tree": [
+    {
+     "feature": "Temperature",
+     "rmse_increase": 372.75,
+     "std": 5.05
+    },
+    {
+     "feature": "Humidity",
+     "rmse_increase": 23.22,
+     "std": 1.17
+    },
+    {
+     "feature": "Rainfall_Intensity",
+     "rmse_increase": 17.28,
+     "std": 0.59
+    },
+    {
+     "feature": "Is_Weekend",
+     "rmse_increase": 13.44,
+     "std": 0.26
+    }
+   ],
+   "random_forest": [
+    {
+     "feature": "Temperature",
+     "rmse_increase": 381.54,
+     "std": 5.26
+    },
+    {
+     "feature": "Humidity",
+     "rmse_increase": 27.59,
+     "std": 1.18
+    },
+    {
+     "feature": "Rainfall_Intensity",
+     "rmse_increase": 18.94,
+     "std": 0.43
+    },
+    {
+     "feature": "Is_Weekend",
+     "rmse_increase": 14.9,
+     "std": 0.4
+    }
+   ],
+   "knn": [
+    {
+     "feature": "Temperature",
+     "rmse_increase": 345.38,
+     "std": 4.71
+    },
+    {
+     "feature": "Humidity",
+     "rmse_increase": 32.5,
+     "std": 1.58
+    },
+    {
+     "feature": "Rainfall_Intensity",
+     "rmse_increase": 23.46,
+     "std": 1.46
+    },
+    {
+     "feature": "Is_Weekend",
+     "rmse_increase": 13.17,
+     "std": 0.76
+    }
+   ]
+  },
+  "response_curves": {
+   "Temperature": [
+    {
+     "x": -5.0,
+     "linear_regression": 1240.4,
+     "decision_tree": 2157.0,
+     "random_forest": 2200.7,
+     "knn": 1865.0
+    },
+    {
+     "x": -4.21,
+     "linear_regression": 1227.4,
+     "decision_tree": 2157.0,
+     "random_forest": 2141.3,
+     "knn": 1849.7
+    },
+    {
+     "x": -3.43,
+     "linear_regression": 1214.4,
+     "decision_tree": 2051.3,
+     "random_forest": 2064.3,
+     "knn": 1843.3
+    },
+    {
+     "x": -2.64,
+     "linear_regression": 1201.4,
+     "decision_tree": 2051.3,
+     "random_forest": 1985.3,
+     "knn": 1833.7
+    },
+    {
+     "x": -1.86,
+     "linear_regression": 1188.4,
+     "decision_tree": 1876.2,
+     "random_forest": 1871.4,
+     "knn": 1772.7
+    },
+    {
+     "x": -1.07,
+     "linear_regression": 1175.4,
+     "decision_tree": 1782.9,
+     "random_forest": 1804.7,
+     "knn": 1749.1
+    },
+    {
+     "x": -0.29,
+     "linear_regression": 1162.4,
+     "decision_tree": 1675.4,
+     "random_forest": 1698.7,
+     "knn": 1710.4
+    },
+    {
+     "x": 0.5,
+     "linear_regression": 1149.4,
+     "decision_tree": 1642.4,
+     "random_forest": 1633.2,
+     "knn": 1612.5
+    },
+    {
+     "x": 1.28,
+     "linear_regression": 1136.4,
+     "decision_tree": 1509.5,
+     "random_forest": 1529.6,
+     "knn": 1538.7
+    },
+    {
+     "x": 2.07,
+     "linear_regression": 1123.4,
+     "decision_tree": 1505.7,
+     "random_forest": 1491.7,
+     "knn": 1498.0
+    },
+    {
+     "x": 2.85,
+     "linear_regression": 1110.4,
+     "decision_tree": 1384.3,
+     "random_forest": 1387.8,
+     "knn": 1354.3
+    },
+    {
+     "x": 3.64,
+     "linear_regression": 1097.4,
+     "decision_tree": 1320.2,
+     "random_forest": 1328.2,
+     "knn": 1303.3
+    },
+    {
+     "x": 4.42,
+     "linear_regression": 1084.4,
+     "decision_tree": 1252.7,
+     "random_forest": 1243.3,
+     "knn": 1210.4
+    },
+    {
+     "x": 5.21,
+     "linear_regression": 1071.4,
+     "decision_tree": 1210.3,
+     "random_forest": 1176.1,
+     "knn": 1152.0
+    },
+    {
+     "x": 5.99,
+     "linear_regression": 1058.4,
+     "decision_tree": 1162.9,
+     "random_forest": 1146.9,
+     "knn": 1096.7
+    },
+    {
+     "x": 6.78,
+     "linear_regression": 1045.4,
+     "decision_tree": 1096.5,
+     "random_forest": 1097.4,
+     "knn": 1083.2
+    },
+    {
+     "x": 7.57,
+     "linear_regression": 1032.4,
+     "decision_tree": 1016.5,
+     "random_forest": 1009.0,
+     "knn": 935.8
+    },
+    {
+     "x": 8.35,
+     "linear_regression": 1019.4,
+     "decision_tree": 955.9,
+     "random_forest": 945.6,
+     "knn": 857.6
+    },
+    {
+     "x": 9.14,
+     "linear_regression": 1006.5,
+     "decision_tree": 913.8,
+     "random_forest": 913.1,
+     "knn": 874.4
+    },
+    {
+     "x": 9.92,
+     "linear_regression": 993.5,
+     "decision_tree": 906.9,
+     "random_forest": 893.7,
+     "knn": 919.3
+    },
+    {
+     "x": 10.71,
+     "linear_regression": 980.5,
+     "decision_tree": 843.5,
+     "random_forest": 868.4,
+     "knn": 860.0
+    },
+    {
+     "x": 11.49,
+     "linear_regression": 967.5,
+     "decision_tree": 743.5,
+     "random_forest": 791.3,
+     "knn": 816.0
+    },
+    {
+     "x": 12.28,
+     "linear_regression": 954.5,
+     "decision_tree": 743.5,
+     "random_forest": 765.0,
+     "knn": 773.0
+    },
+    {
+     "x": 13.06,
+     "linear_regression": 941.5,
+     "decision_tree": 743.5,
+     "random_forest": 745.2,
+     "knn": 754.9
+    },
+    {
+     "x": 13.85,
+     "linear_regression": 928.5,
+     "decision_tree": 673.9,
+     "random_forest": 697.5,
+     "knn": 685.7
+    },
+    {
+     "x": 14.63,
+     "linear_regression": 915.5,
+     "decision_tree": 673.9,
+     "random_forest": 676.1,
+     "knn": 684.1
+    },
+    {
+     "x": 15.42,
+     "linear_regression": 902.5,
+     "decision_tree": 622.9,
+     "random_forest": 657.0,
+     "knn": 643.4
+    },
+    {
+     "x": 16.2,
+     "linear_regression": 889.5,
+     "decision_tree": 622.9,
+     "random_forest": 627.4,
+     "knn": 612.5
+    },
+    {
+     "x": 16.99,
+     "linear_regression": 876.5,
+     "decision_tree": 575.3,
+     "random_forest": 601.5,
+     "knn": 596.2
+    },
+    {
+     "x": 17.77,
+     "linear_regression": 863.5,
+     "decision_tree": 575.3,
+     "random_forest": 585.0,
+     "knn": 572.2
+    },
+    {
+     "x": 18.56,
+     "linear_regression": 850.5,
+     "decision_tree": 571.5,
+     "random_forest": 573.2,
+     "knn": 548.3
+    },
+    {
+     "x": 19.35,
+     "linear_regression": 837.5,
+     "decision_tree": 571.5,
+     "random_forest": 573.9,
+     "knn": 589.2
+    },
+    {
+     "x": 20.13,
+     "linear_regression": 824.5,
+     "decision_tree": 571.5,
+     "random_forest": 568.8,
+     "knn": 548.9
+    },
+    {
+     "x": 20.92,
+     "linear_regression": 811.5,
+     "decision_tree": 571.5,
+     "random_forest": 569.2,
+     "knn": 543.1
+    },
+    {
+     "x": 21.7,
+     "linear_regression": 798.5,
+     "decision_tree": 571.5,
+     "random_forest": 569.5,
+     "knn": 569.4
+    },
+    {
+     "x": 22.49,
+     "linear_regression": 785.5,
+     "decision_tree": 571.5,
+     "random_forest": 569.7,
+     "knn": 561.3
+    },
+    {
+     "x": 23.27,
+     "linear_regression": 772.5,
+     "decision_tree": 571.5,
+     "random_forest": 573.5,
+     "knn": 549.1
+    },
+    {
+     "x": 24.06,
+     "linear_regression": 759.5,
+     "decision_tree": 571.5,
+     "random_forest": 584.9,
+     "knn": 590.9
+    },
+    {
+     "x": 24.84,
+     "linear_regression": 746.5,
+     "decision_tree": 571.5,
+     "random_forest": 590.2,
+     "knn": 590.5
+    },
+    {
+     "x": 25.63,
+     "linear_regression": 733.5,
+     "decision_tree": 571.5,
+     "random_forest": 616.7,
+     "knn": 624.7
+    },
+    {
+     "x": 26.41,
+     "linear_regression": 720.6,
+     "decision_tree": 633.2,
+     "random_forest": 629.6,
+     "knn": 616.3
+    },
+    {
+     "x": 27.2,
+     "linear_regression": 707.6,
+     "decision_tree": 633.2,
+     "random_forest": 638.1,
+     "knn": 651.0
+    },
+    {
+     "x": 27.98,
+     "linear_regression": 694.6,
+     "decision_tree": 633.2,
+     "random_forest": 651.8,
+     "knn": 685.1
+    },
+    {
+     "x": 28.77,
+     "linear_regression": 681.6,
+     "decision_tree": 686.7,
+     "random_forest": 725.4,
+     "knn": 729.7
+    },
+    {
+     "x": 29.55,
+     "linear_regression": 668.6,
+     "decision_tree": 710.3,
+     "random_forest": 715.3,
+     "knn": 633.7
+    },
+    {
+     "x": 30.34,
+     "linear_regression": 655.6,
+     "decision_tree": 750.6,
+     "random_forest": 755.5,
+     "knn": 758.2
+    },
+    {
+     "x": 31.13,
+     "linear_regression": 642.6,
+     "decision_tree": 791.0,
+     "random_forest": 813.3,
+     "knn": 862.6
+    },
+    {
+     "x": 31.91,
+     "linear_regression": 629.6,
+     "decision_tree": 818.4,
+     "random_forest": 810.7,
+     "knn": 773.3
+    },
+    {
+     "x": 32.7,
+     "linear_regression": 616.6,
+     "decision_tree": 893.3,
+     "random_forest": 882.1,
+     "knn": 851.7
+    },
+    {
+     "x": 33.48,
+     "linear_regression": 603.6,
+     "decision_tree": 930.1,
+     "random_forest": 911.6,
+     "knn": 948.1
+    },
+    {
+     "x": 34.27,
+     "linear_regression": 590.6,
+     "decision_tree": 993.7,
+     "random_forest": 985.3,
+     "knn": 975.8
+    },
+    {
+     "x": 35.05,
+     "linear_regression": 577.6,
+     "decision_tree": 1004.1,
+     "random_forest": 1005.8,
+     "knn": 1004.7
+    },
+    {
+     "x": 35.84,
+     "linear_regression": 564.6,
+     "decision_tree": 1008.2,
+     "random_forest": 1089.1,
+     "knn": 1069.9
+    },
+    {
+     "x": 36.62,
+     "linear_regression": 551.6,
+     "decision_tree": 1126.9,
+     "random_forest": 1152.1,
+     "knn": 1132.7
+    },
+    {
+     "x": 37.41,
+     "linear_regression": 538.6,
+     "decision_tree": 1162.7,
+     "random_forest": 1172.3,
+     "knn": 1161.1
+    },
+    {
+     "x": 38.19,
+     "linear_regression": 525.6,
+     "decision_tree": 1205.9,
+     "random_forest": 1234.6,
+     "knn": 1204.9
+    },
+    {
+     "x": 38.98,
+     "linear_regression": 512.6,
+     "decision_tree": 1293.1,
+     "random_forest": 1304.8,
+     "knn": 1219.9
+    },
+    {
+     "x": 39.76,
+     "linear_regression": 499.6,
+     "decision_tree": 1324.1,
+     "random_forest": 1374.4,
+     "knn": 1223.1
+    },
+    {
+     "x": 40.55,
+     "linear_regression": 486.6,
+     "decision_tree": 1433.8,
+     "random_forest": 1433.2,
+     "knn": 1222.9
+    },
+    {
+     "x": 41.33,
+     "linear_regression": 473.6,
+     "decision_tree": 1433.8,
+     "random_forest": 1433.2,
+     "knn": 1223.0
+    }
+   ],
+   "Humidity": [
+    {
+     "x": 20.0,
+     "linear_regression": 899.7,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 463.9
+    },
+    {
+     "x": 21.36,
+     "linear_regression": 898.3,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 460.4
+    },
+    {
+     "x": 22.71,
+     "linear_regression": 897.0,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 489.6
+    },
+    {
+     "x": 24.07,
+     "linear_regression": 895.7,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 497.2
+    },
+    {
+     "x": 25.42,
+     "linear_regression": 894.3,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 504.7
+    },
+    {
+     "x": 26.78,
+     "linear_regression": 893.0,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 550.3
+    },
+    {
+     "x": 28.14,
+     "linear_regression": 891.7,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 550.3
+    },
+    {
+     "x": 29.49,
+     "linear_regression": 890.3,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 543.1
+    },
+    {
+     "x": 30.85,
+     "linear_regression": 889.0,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 543.0
+    },
+    {
+     "x": 32.2,
+     "linear_regression": 887.7,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 541.5
+    },
+    {
+     "x": 33.56,
+     "linear_regression": 886.3,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 537.7
+    },
+    {
+     "x": 34.92,
+     "linear_regression": 885.0,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 544.3
+    },
+    {
+     "x": 36.27,
+     "linear_regression": 883.7,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 573.8
+    },
+    {
+     "x": 37.63,
+     "linear_regression": 882.3,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 710.7
+    },
+    {
+     "x": 38.98,
+     "linear_regression": 881.0,
+     "decision_tree": 678.2,
+     "random_forest": 707.3,
+     "knn": 590.1
+    },
+    {
+     "x": 40.34,
+     "linear_regression": 879.7,
+     "decision_tree": 678.2,
+     "random_forest": 705.9,
+     "knn": 541.2
+    },
+    {
+     "x": 41.69,
+     "linear_regression": 878.3,
+     "decision_tree": 678.2,
+     "random_forest": 701.2,
+     "knn": 578.0
+    },
+    {
+     "x": 43.05,
+     "linear_regression": 877.0,
+     "decision_tree": 678.2,
+     "random_forest": 752.0,
+     "knn": 668.3
+    },
+    {
+     "x": 44.41,
+     "linear_regression": 875.7,
+     "decision_tree": 678.2,
+     "random_forest": 756.6,
+     "knn": 668.2
+    },
+    {
+     "x": 45.76,
+     "linear_regression": 874.3,
+     "decision_tree": 678.2,
+     "random_forest": 762.4,
+     "knn": 663.6
+    },
+    {
+     "x": 47.12,
+     "linear_regression": 873.0,
+     "decision_tree": 678.2,
+     "random_forest": 764.6,
+     "knn": 707.4
+    },
+    {
+     "x": 48.47,
+     "linear_regression": 871.7,
+     "decision_tree": 678.2,
+     "random_forest": 737.5,
+     "knn": 794.5
+    },
+    {
+     "x": 49.83,
+     "linear_regression": 870.3,
+     "decision_tree": 678.2,
+     "random_forest": 614.9,
+     "knn": 567.6
+    },
+    {
+     "x": 51.19,
+     "linear_regression": 869.0,
+     "decision_tree": 678.2,
+     "random_forest": 612.3,
+     "knn": 569.7
+    },
+    {
+     "x": 52.54,
+     "linear_regression": 867.7,
+     "decision_tree": 887.8,
+     "random_forest": 879.3,
+     "knn": 796.4
+    },
+    {
+     "x": 53.9,
+     "linear_regression": 866.3,
+     "decision_tree": 887.8,
+     "random_forest": 810.2,
+     "knn": 707.0
+    },
+    {
+     "x": 55.25,
+     "linear_regression": 865.0,
+     "decision_tree": 659.0,
+     "random_forest": 630.5,
+     "knn": 572.2
+    },
+    {
+     "x": 56.61,
+     "linear_regression": 863.7,
+     "decision_tree": 659.0,
+     "random_forest": 693.8,
+     "knn": 618.4
+    },
+    {
+     "x": 57.97,
+     "linear_regression": 862.3,
+     "decision_tree": 659.0,
+     "random_forest": 695.3,
+     "knn": 679.4
+    },
+    {
+     "x": 59.32,
+     "linear_regression": 861.0,
+     "decision_tree": 710.5,
+     "random_forest": 665.7,
+     "knn": 641.9
+    },
+    {
+     "x": 60.68,
+     "linear_regression": 859.7,
+     "decision_tree": 710.5,
+     "random_forest": 761.8,
+     "knn": 751.5
+    },
+    {
+     "x": 62.03,
+     "linear_regression": 858.3,
+     "decision_tree": 710.5,
+     "random_forest": 754.2,
+     "knn": 634.5
+    },
+    {
+     "x": 63.39,
+     "linear_regression": 857.0,
+     "decision_tree": 1014.9,
+     "random_forest": 864.1,
+     "knn": 766.0
+    },
+    {
+     "x": 64.75,
+     "linear_regression": 855.7,
+     "decision_tree": 841.7,
+     "random_forest": 783.2,
+     "knn": 636.2
+    },
+    {
+     "x": 66.1,
+     "linear_regression": 854.4,
+     "decision_tree": 765.2,
+     "random_forest": 830.5,
+     "knn": 680.0
+    },
+    {
+     "x": 67.46,
+     "linear_regression": 853.0,
+     "decision_tree": 765.2,
+     "random_forest": 826.9,
+     "knn": 624.7
+    },
+    {
+     "x": 68.81,
+     "linear_regression": 851.7,
+     "decision_tree": 967.5,
+     "random_forest": 817.3,
+     "knn": 656.4
+    },
+    {
+     "x": 70.17,
+     "linear_regression": 850.4,
+     "decision_tree": 845.6,
+     "random_forest": 942.5,
+     "knn": 816.3
+    },
+    {
+     "x": 71.53,
+     "linear_regression": 849.0,
+     "decision_tree": 845.6,
+     "random_forest": 775.2,
+     "knn": 677.8
+    },
+    {
+     "x": 72.88,
+     "linear_regression": 847.7,
+     "decision_tree": 1123.0,
+     "random_forest": 1080.5,
+     "knn": 684.2
+    },
+    {
+     "x": 74.24,
+     "linear_regression": 846.4,
+     "decision_tree": 934.9,
+     "random_forest": 972.5,
+     "knn": 816.7
+    },
+    {
+     "x": 75.59,
+     "linear_regression": 845.0,
+     "decision_tree": 659.5,
+     "random_forest": 748.0,
+     "knn": 759.7
+    },
+    {
+     "x": 76.95,
+     "linear_regression": 843.7,
+     "decision_tree": 1015.5,
+     "random_forest": 908.4,
+     "knn": 647.3
+    },
+    {
+     "x": 78.31,
+     "linear_regression": 842.4,
+     "decision_tree": 871.0,
+     "random_forest": 847.5,
+     "knn": 638.1
+    },
+    {
+     "x": 79.66,
+     "linear_regression": 841.0,
+     "decision_tree": 1280.8,
+     "random_forest": 1086.0,
+     "knn": 653.4
+    },
+    {
+     "x": 81.02,
+     "linear_regression": 839.7,
+     "decision_tree": 1280.8,
+     "random_forest": 1258.8,
+     "knn": 840.4
+    },
+    {
+     "x": 82.37,
+     "linear_regression": 838.4,
+     "decision_tree": 1280.8,
+     "random_forest": 1270.1,
+     "knn": 1069.4
+    },
+    {
+     "x": 83.73,
+     "linear_regression": 837.0,
+     "decision_tree": 1280.8,
+     "random_forest": 1253.5,
+     "knn": 1331.4
+    },
+    {
+     "x": 85.08,
+     "linear_regression": 835.7,
+     "decision_tree": 886.6,
+     "random_forest": 964.8,
+     "knn": 906.4
+    },
+    {
+     "x": 86.44,
+     "linear_regression": 834.4,
+     "decision_tree": 886.6,
+     "random_forest": 1031.1,
+     "knn": 931.5
+    },
+    {
+     "x": 87.8,
+     "linear_regression": 833.0,
+     "decision_tree": 886.6,
+     "random_forest": 1068.5,
+     "knn": 796.0
+    },
+    {
+     "x": 89.15,
+     "linear_regression": 831.7,
+     "decision_tree": 1147.0,
+     "random_forest": 1177.4,
+     "knn": 959.2
+    },
+    {
+     "x": 90.51,
+     "linear_regression": 830.4,
+     "decision_tree": 1147.0,
+     "random_forest": 1174.9,
+     "knn": 708.4
+    },
+    {
+     "x": 91.86,
+     "linear_regression": 829.0,
+     "decision_tree": 1147.0,
+     "random_forest": 1173.6,
+     "knn": 640.0
+    },
+    {
+     "x": 93.22,
+     "linear_regression": 827.7,
+     "decision_tree": 1147.0,
+     "random_forest": 1173.6,
+     "knn": 662.5
+    },
+    {
+     "x": 94.58,
+     "linear_regression": 826.4,
+     "decision_tree": 1147.0,
+     "random_forest": 1173.6,
+     "knn": 743.7
+    },
+    {
+     "x": 95.93,
+     "linear_regression": 825.0,
+     "decision_tree": 1147.0,
+     "random_forest": 1173.6,
+     "knn": 1262.1
+    },
+    {
+     "x": 97.29,
+     "linear_regression": 823.7,
+     "decision_tree": 1147.0,
+     "random_forest": 1173.6,
+     "knn": 816.4
+    },
+    {
+     "x": 98.64,
+     "linear_regression": 822.4,
+     "decision_tree": 1147.0,
+     "random_forest": 1173.6,
+     "knn": 693.9
+    },
+    {
+     "x": 100.0,
+     "linear_regression": 821.0,
+     "decision_tree": 1147.0,
+     "random_forest": 1173.6,
+     "knn": 679.9
+    }
+   ]
+  },
+  "baseline": {
+   "Temperature": 18.29070949703451,
+   "Humidity": 65.48027279096567,
+   "Is_Weekend": 0,
+   "Rainfall_Intensity": "None"
+  }
+ },
+ "reference": {
+  "target_percentiles": [
+   132.91,
+   394.84,
+   443.03,
+   468.01,
+   485.32,
+   496.38,
+   507.07,
+   516.67,
+   526.47,
+   533.39,
+   540.87,
+   547.2,
+   553.17,
+   560.09,
+   566.05,
+   571.64,
+   576.41,
+   581.85,
+   587.35,
+   592.72,
+   599.11,
+   604.57,
+   610.32,
+   615.57,
+   620.25,
+   626.05,
+   630.94,
+   635.66,
+   641.22,
+   646.49,
+   651.75,
+   656.82,
+   662.98,
+   668.45,
+   673.99,
+   679.89,
+   685.5,
+   691.68,
+   697.02,
+   702.35,
+   708.27,
+   714.75,
+   721.42,
+   727.92,
+   735.11,
+   742.69,
+   749.58,
+   756.55,
+   765.14,
+   772.13,
+   780.68,
+   787.82,
+   795.88,
+   803.64,
+   810.77,
+   820.09,
+   828.24,
+   836.94,
+   844.87,
+   855.59,
+   865.02,
+   874.72,
+   883.41,
+   893.8,
+   903.83,
+   914.79,
+   925.57,
+   937.46,
+   948.62,
+   960.34,
+   970.76,
+   983.23,
+   995.52,
+   1007.51,
+   1019.08,
+   1031.91,
+   1045.91,
+   1060.8,
+   1075.43,
+   1089.99,
+   1106.34,
+   1123.06,
+   1139.87,
+   1158.3,
+   1177.89,
+   1198.02,
+   1217.24,
+   1240.55,
+   1259.19,
+   1281.71,
+   1308.39,
+   1338.51,
+   1371.18,
+   1406.82,
+   1443.09,
+   1477.71,
+   1525.03,
+   1575.18,
+   1646.92,
+   1764.93,
+   2340.06
+  ],
+  "demand_thresholds": {
+   "low_max": 670.03,
+   "high_min": 933.95
+  },
+  "target_mean": 859.08,
+  "target_median": 780.68,
+  "binned": {
+   "Temperature": [
+    {
+     "x0": -5.0,
+     "x1": -2.68,
+     "x": -3.84,
+     "mean": 2063.35,
+     "median": 2064.34,
+     "count": 45
+    },
+    {
+     "x0": -2.68,
+     "x1": -0.37,
+     "x": -1.52,
+     "mean": 1745.81,
+     "median": 1747.72,
+     "count": 222
+    },
+    {
+     "x0": -0.37,
+     "x1": 1.95,
+     "x": 0.79,
+     "mean": 1533.9,
+     "median": 1540.68,
+     "count": 587
+    },
+    {
+     "x0": 1.95,
+     "x1": 4.27,
+     "x": 3.11,
+     "mean": 1326.6,
+     "median": 1334.56,
+     "count": 1073
+    },
+    {
+     "x0": 4.27,
+     "x1": 6.58,
+     "x": 5.43,
+     "mean": 1142.59,
+     "median": 1147.7,
+     "count": 1226
+    },
+    {
+     "x0": 6.58,
+     "x1": 8.9,
+     "x": 7.74,
+     "mean": 991.37,
+     "median": 1000.07,
+     "count": 1189
+    },
+    {
+     "x0": 8.9,
+     "x1": 11.22,
+     "x": 10.06,
+     "mean": 853.27,
+     "median": 863.1,
+     "count": 974
+    },
+    {
+     "x0": 11.22,
+     "x1": 13.53,
+     "x": 12.38,
+     "mean": 736.44,
+     "median": 737.44,
+     "count": 842
+    },
+    {
+     "x0": 13.53,
+     "x1": 15.85,
+     "x": 14.69,
+     "mean": 654.4,
+     "median": 658.67,
+     "count": 739
+    },
+    {
+     "x0": 15.85,
+     "x1": 18.17,
+     "x": 17.01,
+     "mean": 592.55,
+     "median": 599.17,
+     "count": 809
+    },
+    {
+     "x0": 18.17,
+     "x1": 20.48,
+     "x": 19.33,
+     "mean": 559.61,
+     "median": 563.82,
+     "count": 773
+    },
+    {
+     "x0": 20.48,
+     "x1": 22.8,
+     "x": 21.64,
+     "mean": 551.72,
+     "median": 556.04,
+     "count": 818
+    },
+    {
+     "x0": 22.8,
+     "x1": 25.12,
+     "x": 23.96,
+     "mean": 561.37,
+     "median": 570.1,
+     "count": 894
+    },
+    {
+     "x0": 25.12,
+     "x1": 27.43,
+     "x": 26.28,
+     "mean": 608.95,
+     "median": 617.09,
+     "count": 1032
+    },
+    {
+     "x0": 27.43,
+     "x1": 29.75,
+     "x": 28.59,
+     "mean": 677.66,
+     "median": 680.81,
+     "count": 1170
+    },
+    {
+     "x0": 29.75,
+     "x1": 32.07,
+     "x": 30.91,
+     "mean": 763.68,
+     "median": 771.7,
+     "count": 1315
+    },
+    {
+     "x0": 32.07,
+     "x1": 34.38,
+     "x": 33.23,
+     "mean": 873.13,
+     "median": 879.71,
+     "count": 1025
+    },
+    {
+     "x0": 34.38,
+     "x1": 36.7,
+     "x": 35.54,
+     "mean": 1017.12,
+     "median": 1023.03,
+     "count": 547
+    },
+    {
+     "x0": 36.7,
+     "x1": 39.02,
+     "x": 37.86,
+     "mean": 1167.12,
+     "median": 1180.64,
+     "count": 170
+    },
+    {
+     "x0": 39.02,
+     "x1": 41.33,
+     "x": 40.18,
+     "mean": 1335.62,
+     "median": 1345.56,
+     "count": 37
+    }
+   ],
+   "Humidity": [
+    {
+     "x0": 28.0,
+     "x1": 32.0,
+     "x": 30.0,
+     "mean": 664.28,
+     "median": 642.23,
+     "count": 39
+    },
+    {
+     "x0": 32.0,
+     "x1": 36.0,
+     "x": 34.0,
+     "mean": 712.75,
+     "median": 704.95,
+     "count": 111
+    },
+    {
+     "x0": 36.0,
+     "x1": 40.0,
+     "x": 38.0,
+     "mean": 762.5,
+     "median": 750.27,
+     "count": 208
+    },
+    {
+     "x0": 40.0,
+     "x1": 44.0,
+     "x": 42.0,
+     "mean": 746.59,
+     "median": 725.66,
+     "count": 446
+    },
+    {
+     "x0": 44.0,
+     "x1": 48.0,
+     "x": 46.0,
+     "mean": 732.97,
+     "median": 697.8,
+     "count": 703
+    },
+    {
+     "x0": 48.0,
+     "x1": 52.0,
+     "x": 50.0,
+     "mean": 750.61,
+     "median": 713.4,
+     "count": 989
+    },
+    {
+     "x0": 52.0,
+     "x1": 56.0,
+     "x": 54.0,
+     "mean": 751.07,
+     "median": 709.9,
+     "count": 1347
+    },
+    {
+     "x0": 56.0,
+     "x1": 60.0,
+     "x": 58.0,
+     "mean": 765.66,
+     "median": 713.57,
+     "count": 1553
+    },
+    {
+     "x0": 60.0,
+     "x1": 64.0,
+     "x": 62.0,
+     "mean": 794.86,
+     "median": 727.37,
+     "count": 1682
+    },
+    {
+     "x0": 64.0,
+     "x1": 68.0,
+     "x": 66.0,
+     "mean": 835.71,
+     "median": 743.74,
+     "count": 1807
+    },
+    {
+     "x0": 68.0,
+     "x1": 72.0,
+     "x": 70.0,
+     "mean": 875.6,
+     "median": 791.54,
+     "count": 1692
+    },
+    {
+     "x0": 72.0,
+     "x1": 76.0,
+     "x": 74.0,
+     "mean": 931.04,
+     "median": 860.41,
+     "count": 1517
+    },
+    {
+     "x0": 76.0,
+     "x1": 80.0,
+     "x": 78.0,
+     "mean": 982.25,
+     "median": 946.61,
+     "count": 1198
+    },
+    {
+     "x0": 80.0,
+     "x1": 84.0,
+     "x": 82.0,
+     "mean": 1045.6,
+     "median": 1028.53,
+     "count": 889
+    },
+    {
+     "x0": 84.0,
+     "x1": 88.0,
+     "x": 86.0,
+     "mean": 1069.59,
+     "median": 1072.58,
+     "count": 606
+    },
+    {
+     "x0": 88.0,
+     "x1": 92.0,
+     "x": 90.0,
+     "mean": 1089.52,
+     "median": 1093.07,
+     "count": 344
+    },
+    {
+     "x0": 92.0,
+     "x1": 96.0,
+     "x": 94.0,
+     "mean": 1062.43,
+     "median": 1058.54,
+     "count": 217
+    },
+    {
+     "x0": 96.0,
+     "x1": 100.0,
+     "x": 98.0,
+     "mean": 1099.72,
+     "median": 1073.15,
+     "count": 131
+    }
+   ]
+  },
+  "groups": {
+   "Rainfall_Intensity": [
+    {
+     "level": "None",
+     "mean": 881.21,
+     "median": 799.77,
+     "std": 306.44,
+     "count": 8921
+    },
+    {
+     "level": "Light",
+     "mean": 864.58,
+     "median": 784.46,
+     "std": 303.57,
+     "count": 3984
+    },
+    {
+     "level": "Moderate",
+     "mean": 828.07,
+     "median": 735.57,
+     "std": 311.74,
+     "count": 1780
+    },
+    {
+     "level": "Heavy",
+     "mean": 744.47,
+     "median": 669.46,
+     "std": 314.39,
+     "count": 800
+    },
+    {
+     "level": "Extreme",
+     "mean": 641.43,
+     "median": 568.08,
+     "std": 305.12,
+     "count": 333
+    }
+   ],
+   "Is_Weekend": [
+    {
+     "level": "0",
+     "mean": 834.23,
+     "median": 752.45,
+     "std": 306.62,
+     "count": 11227
+    },
+    {
+     "level": "1",
+     "mean": 919.83,
+     "median": 842.67,
+     "std": 309.84,
+     "count": 4591
+    }
+   ]
+  },
+  "ranges": {
+   "Temperature": [
+    -5.0,
+    41.33
+   ],
+   "Humidity": [
+    20.0,
+    100.0
+   ]
+  }
+ }
+}

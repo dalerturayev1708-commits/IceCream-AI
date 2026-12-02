@@ -82,16 +82,26 @@ cd frontend && npm run build
 cd ../backend && uvicorn main:app --port 8000   # open http://localhost:8000
 ```
 
-### Deploying to Vercel (serverless)
+### Deploying to Vercel (frontend + backend in one project)
 
-The deployment bundle (`/var/task`) is read-only on Vercel, so the backend never writes there. When the `VERCEL` (or AWS Lambda) environment variables are present:
+The repo is ready to import on Vercel as **one project** with the repository root as the Root Directory:
 
-- Training output goes to `/tmp/icecream-ai/models`. Override it with `ICECREAM_MODELS_DIR`. If the chosen directory is read-only, training falls back to `/tmp`.
-- The KaggleHub cache goes to `/tmp/icecream-ai/kagglehub`, unless `KAGGLEHUB_CACHE` is set.
-- Cross-validation runs with `n_jobs=1`, because Lambda has no `/dev/shm` for process pools. The results are identical.
-- Models are read from the writable directory first, then from pre-trained artifacts bundled in `backend/models/`, which are read-only.
+| File | Purpose |
+|---|---|
+| `vercel.json` | builds `frontend/` with Vite (`frontend/dist` is served as static files) and rewrites `/api/*` to the Python function |
+| `api/index.py` | the Vercel Python function; it adds `backend/` to the import path and exposes the FastAPI `app` |
+| `requirements.txt` (root) | runtime dependencies of the function, pinned to the versions the bundled models were trained with |
+| `backend/models/` | pre-trained models, committed and loaded read-only at start-up (no training on cold start) |
+| `backend/data/Ice-cream-sales-dataset.csv` | the dataset copy used by `POST /api/retrain` (KaggleHub is not installed on Vercel) |
 
-**`/tmp` is ephemeral.** It belongs to a single function instance, is wiped on cold starts and is not shared between instances. Models trained or retrained at runtime can disappear between requests, and a cold start without bundled models must download the data and retrain (about 30 s). `/api/health` and `/api/retrain` report `storage.ephemeral` so this is visible. To get persistent models, commit the pre-trained artifacts in `backend/models/` (currently excluded by `.gitignore`). They are then served read-only with no training on start-up.
+Steps: push to GitHub → Vercel → **Add New… → Project** → import the repo → leave every setting at its default (the values come from `vercel.json`) → **Deploy**. No environment variables are needed. The frontend calls the API on the same domain (`/api/...`).
+
+Serverless notes:
+
+- The deployment bundle (`/var/task`) is read-only, so training output goes to `/tmp/icecream-ai/models` (override with `ICECREAM_MODELS_DIR`) and cross-validation runs with `n_jobs=1` because Lambda has no `/dev/shm`.
+- **`/tmp` is ephemeral.** Models produced by `POST /api/retrain` live only in that one function instance and disappear on the next cold start; other instances keep serving the committed models. To change the models permanently, run `python train.py` locally and commit `backend/models/`.
+- If you retrain locally with a newer scikit-learn, update the pins in the root `requirements.txt` to match, or the pickles may not load on Vercel.
+- Optional: `CORS_ORIGINS` (comma-separated) if the frontend is hosted on a different domain and calls the API with `VITE_API_URL`.
 
 ### Dataset access
 
