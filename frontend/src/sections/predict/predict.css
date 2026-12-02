@@ -188,3 +188,68 @@
 .rule-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; background: rgba(34, 122, 82, 0.09); color: var(--ink); font-size: 12.5px; font-weight: 600; font-family: var(--font-mono); }
 .rule-chip .mono { color: var(--m-tree); font-size: 10.5px; }
 .rule-chip.leaf { background: var(--m-tree); color: #fff; }
+
+/* ── Synthetic-data warning modal (shown before each prediction) ── */
+.dw-backdrop {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px;
+  background: rgba(19, 39, 30, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.dw-modal {
+  position: relative; width: min(560px, 100%); max-height: calc(100dvh - 40px); overflow: auto;
+  background: var(--paper); border-radius: var(--r-lg); box-shadow: 0 40px 100px -30px rgba(19, 39, 30, 0.7);
+  overscroll-behavior: contain;
+}
+.dw-top {
+  position: relative; padding: 28px 28px 14px; color: var(--ink-on-dark);
+  background: radial-gradient(120% 90% at 100% 0%, rgba(255, 62, 165, 0.22), transparent 60%), var(--forest);
+}
+.dw-close {
+  position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; display: grid; place-items: center;
+  border: 0; border-radius: 999px; background: rgba(244, 234, 213, 0.1); color: var(--ink-on-dark); cursor: pointer;
+  transition: background 0.25s, transform 0.25s var(--ease-out);
+}
+.dw-close:hover { background: rgba(244, 234, 213, 0.2); transform: rotate(90deg); }
+.dw-badge {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 62, 165, 0.16); color: var(--pink-soft); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.dw-title { font-size: clamp(26px, 4.2vw, 36px); line-height: 1.05; margin: 14px 40px 6px 0; color: var(--cream); }
+.dw-chart { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+.dw-axis { stroke: var(--line-dark); stroke-width: 1; }
+.dw-line { fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dw-guide { stroke: var(--ink-on-dark-3); stroke-width: 1; stroke-dasharray: 3 4; }
+.dw-dot-low { fill: var(--forest); stroke: var(--cream); stroke-width: 2; }
+.dw-you-line { stroke: var(--cream); stroke-opacity: 0.35; stroke-width: 1; }
+.dw-you { fill: var(--cream); stroke: var(--pink); stroke-width: 3; }
+.dw-you-label { fill: var(--cream); font: 600 12px var(--font-mono); }
+.dw-tick { fill: var(--ink-on-dark-3); font: 500 11px var(--font-mono); }
+
+.dw-body { display: grid; gap: 18px; padding: 22px 28px 26px; }
+.dw-lede { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+.dw-lede b, .dw-points b { color: var(--ink); }
+.dw-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dw-stat {
+  display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--cream-2); color: var(--ink-2); font-size: 12.5px;
+}
+.dw-stat svg { color: var(--forest-3); }
+.dw-stat b { font: 600 22px var(--font-mono); color: var(--ink); letter-spacing: -0.02em; }
+.dw-stat.low { background: var(--pink-wash); }
+.dw-stat.low svg, .dw-stat.low b { color: var(--pink-deep); }
+.dw-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dw-points li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.dw-mark { width: 10px; height: 10px; margin-top: 7px; border-radius: 3px; }
+.dw-mark.real { background: var(--good); }
+.dw-mark.model { background: var(--pink); }
+.dw-skip { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: 14px; cursor: pointer; width: fit-content; }
+.dw-skip input { width: 17px; height: 17px; accent-color: var(--pink); cursor: pointer; }
+.dw-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+
+@media (max-width: 520px) {
+  .dw-top { padding: 22px 20px 10px; }
+  .dw-body { padding: 18px 20px 22px; }
+  .dw-stats { grid-template-columns: 1fr; }
+  .dw-stat { grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+  .dw-stat b { font-size: 18px; }
+  .dw-actions .btn { flex: 1; }
+}

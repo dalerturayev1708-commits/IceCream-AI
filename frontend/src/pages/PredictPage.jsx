@@ -7,6 +7,7 @@ import { StatusGate } from '../components/StatusGate'
 import { PredictionForm } from '../sections/predict/PredictionForm'
 import { CinematicStage } from '../sections/predict/CinematicStage'
 import { PredictionResult } from '../sections/predict/PredictionResult'
+import { DataWarningModal, shouldSkipDataWarning } from '../sections/predict/DataWarningModal'
 import { ShopScene } from '../animations/ShopScene'
 import { useDebounced } from '../hooks/useDebounced'
 import '../sections/predict/predict.css'
@@ -18,12 +19,13 @@ function payload(v) {
 }
 
 export function PredictPage() {
-  const { dataset } = useData()
+  const { dataset, comparison } = useData()
   const [values, setValues] = useState(DEFAULTS)
   const [run, setRun] = useState(null) // { id, inputs }
   const [result, setResult] = useState(null)
   const [revealed, setRevealed] = useState(false)
   const [error, setError] = useState(null)
+  const [warnOpen, setWarnOpen] = useState(false)
   const stageRef = useRef(null)
   const resultRef = useRef(null)
   const preview = useDebounced(values, 120)
@@ -45,6 +47,14 @@ export function PredictPage() {
   }, [values, run])
 
   const onRevealed = useCallback(() => setRevealed(true), [])
+
+  // Every Predict click first explains the synthetic dataset; OK continues to the prediction.
+  const requestPredict = useCallback(() => {
+    if (shouldSkipDataWarning()) start()
+    else setWarnOpen(true)
+  }, [start])
+  const confirmWarning = useCallback(() => { setWarnOpen(false); start() }, [start])
+  const cancelWarning = useCallback(() => setWarnOpen(false), [])
 
   useEffect(() => {
     if (revealed) {
@@ -69,7 +79,7 @@ export function PredictPage() {
           </section>
 
           <div className="predict-layout">
-            <PredictionForm dataset={dataset} values={values} onChange={setValues} onSubmit={() => start()} busy={!!run && !result && !error} />
+            <PredictionForm dataset={dataset} values={values} onChange={setValues} onSubmit={requestPredict} busy={!!run && !result && !error} />
             <div className="preview card dark">
               <div className="preview-scene">
                 <ShopScene temperature={preview.temperature} rainfall={preview.rainfall_intensity} weekend={preview.is_weekend} demand="IDLE" active seed={3} camera={false} />
@@ -105,6 +115,8 @@ export function PredictPage() {
           )}
         </div>
       </StatusGate>
+      <DataWarningModal open={warnOpen} dataset={dataset} comparison={comparison} temperature={values.temperature}
+        onConfirm={confirmWarning} onCancel={cancelWarning} />
     </div>
   )
 }
